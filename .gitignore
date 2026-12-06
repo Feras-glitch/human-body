@@ -11,3 +11,6 @@ packaging/android/signing/keystore.properties
 build/.pdf-test-*/
 studio/data.js
 build/en-missing.json
+build/en-fill-last.json
+build/en/lessons/
+build/en/U*.L*/
