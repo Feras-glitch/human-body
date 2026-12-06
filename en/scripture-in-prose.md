@@ -33,3 +33,6 @@
 | U06.L02 | «لا إسراف في الأكل والشرب (سورة الأعراف: الآية 31)» | No excess in eating and drinking (Surah Al-Aʿrāf, verse 31) |
 | U06.L02 | «لماذا أتوقف…» | the Prophet ﷺ made a third for food, a third for drink and a third for breath |
 | U06.L02 | «لماذا لا أضحك؟…» | a Muslim is a brother to a Muslim: he doesn't wrong him, let him down, or look down on him |
+| U06.L03 | «حفظ النفس أمانة؛ نهانا الله عن قتل أنفسنا (سورة النساء: الآية 29)» | Allah forbade us from killing ourselves (Surah An-Nisāʾ, verse 29) |
+| U06.L03 | «لماذا لا آخذه…» | the Prophet ﷺ forbade causing harm |
+| U06.L03 | «لماذا لا أسأل أمام الجميع؟…» (البخاري 2442) | the Prophet ﷺ promised that whoever covers a fellow Muslim's faults, Allah will cover theirs on the Day of Resurrection |
