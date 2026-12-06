@@ -97,3 +97,7 @@
 | U10.L01 | «وُلد كل واحد منا صغيراً…» (النحل 78) | Allah brought us out of our mothers' wombs knowing nothing, then gave us the means to learn, so that we might be thankful |
 | U10.L01 | «عرفنا اليوم أن الطول أكثره وراثة…» (مسلم 2664) | be keen on what benefits you, and don't give up … and in each there is good |
 | U10.L01 | «لماذا لا يجعل الطول أحداً أفضل؟…» (الحجرات 13 في البطاقة) | Allah made people into nations and tribes so they would get to know one another, and the most honoured of them in His sight is the most mindful of Him, not the tallest |
+| U10.L02 | نص التكليف «…وكما في الآية في الافتتاح: إذا بلغت استأذنت…» (النور 59) | as in the verse at the opening: when you reach puberty, you ask permission before going in to your family, as grown-ups do |
+| U10.L02 | «في درس جسمي أمانة قرأت آية الاستئذان…» (النور 59) | when the young ones grow up and reach puberty, they ask permission at all times, as grown-ups do |
+| U10.L02 | «الحديث في البطاقة يخبرنا أن ثلاثة…» (أبو داود 4403) | the pen is lifted from three: the sleeper until he wakes, the child until he reaches puberty, and someone who has lost their reason until it returns |
+| U10.L02 | «لماذا لا أضحك وهو مضحك فعلاً؟…» (الحجرات 11 في البطاقة) | in the verse on the card there's a prohibition on mocking people, because the one we mock may be better than us |
