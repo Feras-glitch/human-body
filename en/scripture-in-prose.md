@@ -121,3 +121,7 @@
 | U11.L03 | «…قصة رجل سقى كلباً عطشان فغُفر له…» (البخاري 2363) | The hadith on the card is the story of a man who gave water to a thirsty dog and was rewarded with forgiveness… |
 | U11.L03 | «لماذا أهتم بقطة ليست لي؟ لأن الرحمة بكل حي فيها أجر…» (البخاري 2363) | Because mercy to every living thing brings a reward, as in the hadith on the card. |
 | U11.L03 | «لماذا يهمني عصفور صغير؟ لأن الطير أمم أمثالنا…» (الأنعام 38) | Because birds are communities like us, as in the verse on the card, and it's a trust in my care. |
+| U11.L04 | «في الآية التي أمامك أمر بالتبيّن…» (الحجرات 6) | The verse in front of you commands making sure: if news comes to us from someone whose truthfulness we don't know, we check it before acting on it… |
+| U11.L04 | «…وفي الآية التي أمامك أن الله خلقنا من الأرض وجعلنا نعمرها…» (هود 61) | The verse in front of you says that Allah created us from the earth and gave us the task of building it up. |
+| U11.L04 | «…وفي الآية في البطاقة نهي عن اتباع ما ليس لنا به علم…» (الإسراء 36) | the verse on the card forbids following what we have no knowledge of, and says that hearing, sight and the heart will be asked about it. |
+| U11.L04 | «…العلم الذي يُنتفع به من الأعمال التي يبقى أجرها…» (مسلم 1631) | knowledge that people benefit from is one of the deeds whose reward lasts after the person has gone, as in the hadith on the card. |
