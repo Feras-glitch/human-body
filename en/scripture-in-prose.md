@@ -87,3 +87,4 @@
 | U09.L01 | «لماذا لا يجعل اللون أحداً أفضل؟…» (الحجرات 13 في البطاقة) | Allah made people into nations and tribes so they would get to know one another, and the most honoured of them in His sight is the most mindful of Him |
 | U09.L02 | «عرفنا اليوم أن الحمى في الغالب علامة…» (البخاري 5641) | whatever tiredness, illness and worry befall a believer, even a small thorn, is not lost with Allah |
 | U09.L02 | «لماذا أخبر أمي ولا أعطيه دواءً؟…» (البخاري 5649) | the Prophet ﷺ told us to visit the sick, as in the hadith on the card |
+| U09.L03 | «عرفنا اليوم أن اليدين أكثر ما ينقل الميكروبات…» (مسلم 223) | The hadith on the card makes ṭuhūr — purity through wuḍūʾ and ghusl — half of faith |
