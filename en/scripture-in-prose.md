@@ -112,3 +112,6 @@
 | U10.L05 | «عرفنا اليوم أن بعض زملائنا يعيشون مع مرض مزمن…» (حديث حقوق المسلم، في البطاقة) | The hadith on the card mentions rights we have over one another, including visiting the sick |
 | U10.L05 | «لماذا لا أضحك وهم كلهم يضحكون؟…» (الحجرات 11 في البطاقة) | Allah forbade us to mock one another, as in the verse on the card, and the one being mocked may be better than those mocking |
 | U10.L05 | «لماذا أهتم وهي ليست أختي؟…» (مسلم 2586) | believers, in their mercy to each other, are like one body: when one part hurts, the rest feels it |
+| U11.L01 | «في هذا الدرس نرى أجهزة الجسم تعمل معاً…» (مسلم 2586) | believers, in their love, mercy and kindness to one another, are like one body; when one part aches, the whole body aches for it |
+| U11.L01 | «عرفنا اليوم أن الجسم يقوى…» (البخاري 6412) | two blessings that many people neglect and don't make proper use of: health and free time |
+| U11.L01 | «لماذا أوقف اللعب من أجل زميل واحد؟…» (مسلم 2586) | just as the whole body responds to one part of it, we stand with our friend |
