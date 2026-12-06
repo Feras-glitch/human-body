@@ -31,7 +31,21 @@ jobs:
       # المشي الآلي في كل درس وكل اختبار، للولد والبنت
       - run: node tools/walk-gen.js --fast
       - run: node tools/walk-gen.js --fast --tests
-      # النسخة الإنجليزية (تطبيق مستقل ثالث): كل نص مترجم، والمشي في كل درس واختبار بلا نص عربي ظاهر خارج الآيات والأحاديث والمصطلحات
+      # الكتب المرفقة من المحتوى الحالي؟ تنبيه هنا، ومانع في بوابة الإصدار (tools/release-gate.sh)
+      - run: node tools/check-books.mjs --warn
+  # النسخة الإنجليزية في عمل مستقل موازٍ: الفحص العربي وحده قرابة 43 دقيقة من حدّه 45
+  english:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # كل نص مترجم، والمشي في كل درس واختبار بلا نص عربي ظاهر خارج الآيات والأحاديث والمصطلحات
       - name: English edition
         run: |
           node tools/build-en.mjs --strict
@@ -39,5 +53,3 @@ jobs:
           WALK_DIR=dist/en-www AR_LEAK=1 node tools/walk-gen.js --fast --tests
           node tools/en-desktop.mjs dist/en-desktop
           python3 tools/en-android-src.py dist/en-android-src
-      # الكتب المرفقة من المحتوى الحالي؟ تنبيه هنا، ومانع في بوابة الإصدار (tools/release-gate.sh)
-      - run: node tools/check-books.mjs --warn
