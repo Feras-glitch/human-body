@@ -108,3 +108,7 @@
 | U10.L04 | «عرفنا اليوم أن الجسم يتغير في الكبر…» (الترمذي 1919) | we are merciful to the young and respectful to the old |
 | U10.L04 | «لماذا لا أقول ولو كلمة ضجر صغيرة؟…» (الإسراء 23–24) | Allah commanded kindness to parents, especially when they grow old, and that we speak to them in the best way and pray for them, as in the two verses on the card |
 | U10.L04 | «لماذا أقوم وأنا تعبت أيضاً؟…» (الترمذي 1919 في البطاقة) | respecting older people is part of our character, as in the hadith on the card |
+| U10.L05 | «في الآية التي أمامك أن الناس خُلقوا مختلفين…» (الحجرات 13) | people were created different so that they would get to know one another, and the most honoured of them in Allah's sight is the most mindful of Him |
+| U10.L05 | «عرفنا اليوم أن بعض زملائنا يعيشون مع مرض مزمن…» (حديث حقوق المسلم، في البطاقة) | The hadith on the card mentions rights we have over one another, including visiting the sick |
+| U10.L05 | «لماذا لا أضحك وهم كلهم يضحكون؟…» (الحجرات 11 في البطاقة) | Allah forbade us to mock one another, as in the verse on the card, and the one being mocked may be better than those mocking |
+| U10.L05 | «لماذا أهتم وهي ليست أختي؟…» (مسلم 2586) | believers, in their mercy to each other, are like one body: when one part hurts, the rest feels it |
