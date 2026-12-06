@@ -101,3 +101,6 @@
 | U10.L02 | «في درس جسمي أمانة قرأت آية الاستئذان…» (النور 59) | when the young ones grow up and reach puberty, they ask permission at all times, as grown-ups do |
 | U10.L02 | «الحديث في البطاقة يخبرنا أن ثلاثة…» (أبو داود 4403) | the pen is lifted from three: the sleeper until he wakes, the child until he reaches puberty, and someone who has lost their reason until it returns |
 | U10.L02 | «لماذا لا أضحك وهو مضحك فعلاً؟…» (الحجرات 11 في البطاقة) | in the verse on the card there's a prohibition on mocking people, because the one we mock may be better than us |
+| U10.L03 | «في الآية التي أمامك أدب من آداب البيت…» (النور 58) | young children ask permission before going in to their family at three times when people are alone: late at night before dawn, at the midday rest time, and after the night prayer |
+| U10.L03 | «الحديث في البطاقة يعلّمنا أن للجسم ستراً…» (مسلم 338) | nobody looks at another's private parts, and each person has their own cover and clothing, so nobody undresses in front of anyone, or lies skin against skin with them under one cover |
+| U10.L03 | «لماذا لا أضحك مع الآخرين؟…» (الحجرات 11 في البطاقة) | in the verse on the card there's a prohibition on mocking people, because the one we mock may be better than us |
