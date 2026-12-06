@@ -117,3 +117,7 @@
 | U11.L01 | «لماذا أوقف اللعب من أجل زميل واحد؟…» (مسلم 2586) | just as the whole body responds to one part of it, we stand with our friend |
 | U11.L02 | «في الآية التي أمامك نهيان…» (النساء 29) | two prohibitions: on taking people's property wrongfully, and on a person killing themselves, and it ends by saying that Allah is merciful to us |
 | U11.L02 | «عرفنا اليوم أن الدخان يؤذي صاحبه…» (ابن ماجه 2341) | a Muslim doesn't harm himself, and doesn't harm others |
+| U11.L03 | «الآية التي أمامك تقول إن الدواب والطير أمم أمثالنا…» (الأنعام 38) | The verse in front of you says that creatures that walk and birds are communities like us… |
+| U11.L03 | «…قصة رجل سقى كلباً عطشان فغُفر له…» (البخاري 2363) | The hadith on the card is the story of a man who gave water to a thirsty dog and was rewarded with forgiveness… |
+| U11.L03 | «لماذا أهتم بقطة ليست لي؟ لأن الرحمة بكل حي فيها أجر…» (البخاري 2363) | Because mercy to every living thing brings a reward, as in the hadith on the card. |
+| U11.L03 | «لماذا يهمني عصفور صغير؟ لأن الطير أمم أمثالنا…» (الأنعام 38) | Because birds are communities like us, as in the verse on the card, and it's a trust in my care. |
