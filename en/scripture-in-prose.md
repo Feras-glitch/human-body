@@ -38,3 +38,7 @@
 | U06.L03 | «لماذا لا أسأل أمام الجميع؟…» (البخاري 2442) | the Prophet ﷺ promised that whoever covers a fellow Muslim's faults, Allah will cover theirs on the Day of Resurrection |
 | U06.L04 | «لماذا أستأذن ولو استحييت؟…» (مسلم 560) | the Prophet ﷺ taught people the manners of relieving themselves, and forbade praying while holding it in |
 | U06.L04 | «الطهارة شطر الإيمان…» و«لماذا الصابون…» (مسلم 223) | Purity is half of faith … the Prophet ﷺ made purity half of faith |
+| U06.L05 | «تتبعنا لقمة الخبز…» (البخاري 5392) — الحديث بين علامتي تنصيص في الأصل | the Prophet ﷺ taught that food for two is enough for three, and food for three is enough for four |
+| U06.L05 | «طعام الاثنين كافي الثلاثة» (سطر القيمة في موقف الحياة) | Shared food stretches further, as the Prophet ﷺ taught. |
+| U06.L05 | «لماذا أشارك…» — الحديث بين علامتي تنصيص في الأصل | he taught that food for two is enough for three, and food for three is enough for four |
+| U06.L05 | «لماذا أتكلم مع أمي…» (مسلم 55) | the Prophet ﷺ made sincere advice the heart of the religion |
