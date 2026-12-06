@@ -3,7 +3,7 @@
 # fill.py <file> <start> <end_inclusive> : JSON array from stdin must have exactly end-start+1 items.
 # An item may be {"f": {"arabic fragment": "english", ...}} : the key itself with those fragments replaced (for long HTML/SVG templates).
 import json,sys,re
-p=sys.argv[1]; st=int(sys.argv[2]); en=int(sys.argv[3]); tr=json.load(sys.stdin)
+p=sys.argv[1]; st=int(sys.argv[2]); en=int(sys.argv[3]); raw=sys.stdin.read(); open('build/en-fill-last.json','w').write(raw); tr=json.loads(raw)  # نسخة من الدفعة الأخيرة لإعادة استعمالها إن فشل العدّ
 if len(tr)!=en-st+1: sys.exit(f'COUNT MISMATCH: got {len(tr)} expected {en-st+1}')
 # عنصر null يُترك كما هو. وعنصر مقاطع فيه خطأ يُترك فارغاً ويُذكر، وتُملأ البقية (فلا يُعاد إرسال الدفعة كلها).
 d=json.load(open(p)); ks=list(d); bad=[]
