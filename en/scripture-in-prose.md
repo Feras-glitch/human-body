@@ -48,3 +48,6 @@
 | U06.L06 | «لماذا لا أشرب ما أحب…» | excess in eating and drinking is forbidden, as in the verse on the card |
 | U07.L01 | «في كل يوم يمرّ في كليتيك…» | the verse in front of you says that if we tried to count the blessings, we couldn't number them |
 | U07.L01 | «لماذا يتعبها الغسيل…» (البخاري 5649) | the Prophet ﷺ commanded visiting the sick, along with feeding the hungry and freeing the captive |
+| U07.L02 | «حين يخرج البول نتخفف…» (أبو داود 30) | he would ask Allah for forgiveness in one word: ghufrānak |
+| U07.L02 | «لماذا أستأذن ولو استحييت؟…» | The Prophet ﷺ forbade praying while holding back urine or stools |
+| U07.L02 | «لماذا لا نضحك؟…» (الحجرات) | in Surah Al-Ḥujurāt Allah forbade us from mocking people, because the one we mock may be better than us |
