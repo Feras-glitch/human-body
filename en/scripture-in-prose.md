@@ -79,3 +79,7 @@
 | U08.L06 | «عرفنا اليوم أن المشاعر طبيعية…» (البخاري 2442) | a Muslim is a brother to a Muslim; he doesn't wrong him or abandon him to someone who hurts him, and whoever relieves his brother of a hardship, Allah will relieve him |
 | U08.L06 | «لماذا أتدخل وليس الأمر عني؟…» (الحجرات 11 في البطاقة) | the verse on the card forbids us to mock people, since the one we mock may be better than us |
 | U08.L06 | «لماذا لا أصرخ وأنا محق في غضبي؟…» (البخاري 6116) | the Prophet ﷺ advised a man not to get angry and repeated it |
+| U08.L07 | «في الآية التي أمامك أن الأذن والعين والقلب أمانات…» (الإسراء 36) | the ear, the eye and the heart are trusts a person will be asked about |
+| U08.L07 | «عرفنا اليوم أن الشاشة فيها نفع…» (مسلم 2664) | be keen on what benefits you, seek Allah's help, and don't give up |
+| U08.L07 | «لماذا أترك الهاتف وأنا أحبه؟…» (آية النوم في البطاقة) | sleep is a rest that Allah made for us, as in the verse on the card |
+| U08.L07 | «لماذا لا أقضي العطلة على الشاشة…» (البخاري 6412) | health and free time are two blessings that many people neglect, as in the hadith on the card |
