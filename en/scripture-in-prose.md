@@ -88,3 +88,6 @@
 | U09.L02 | «عرفنا اليوم أن الحمى في الغالب علامة…» (البخاري 5641) | whatever tiredness, illness and worry befall a believer, even a small thorn, is not lost with Allah |
 | U09.L02 | «لماذا أخبر أمي ولا أعطيه دواءً؟…» (البخاري 5649) | the Prophet ﷺ told us to visit the sick, as in the hadith on the card |
 | U09.L03 | «عرفنا اليوم أن اليدين أكثر ما ينقل الميكروبات…» (مسلم 223) | The hadith on the card makes ṭuhūr — purity through wuḍūʾ and ghusl — half of faith |
+| U09.L04 | «الآية في البطاقة تجعل حرمة النفس الواحدة عظيمة…» (المائدة 32) | whoever saves one person's life is as if they had saved the lives of all people |
+| U09.L04 | «عرفنا اليوم أن الجدري قتل الناس قروناً…» (البخاري 5678) | Allah has not sent down any disease without sending down a cure for it |
+| U09.L04 | «لماذا الماء لا الزبدة؟…» (المائدة 32 في البطاقة) | protecting life is one of the greatest deeds, as in the verse on the card |
