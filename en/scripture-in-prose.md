@@ -126,3 +126,7 @@
 | U11.L04 | «…وفي الآية في البطاقة نهي عن اتباع ما ليس لنا به علم…» (الإسراء 36) | the verse on the card forbids following what we have no knowledge of, and says that hearing, sight and the heart will be asked about it. |
 | U11.L04 | «…العلم الذي يُنتفع به من الأعمال التي يبقى أجرها…» (مسلم 1631) | knowledge that people benefit from is one of the deeds whose reward lasts after the person has gone, as in the hadith on the card. |
 | المراجعة (U08) | «لماذا نصح النبي ﷺ من طلب وصية أن لا يغضب، ورددها مراراً؟…» (البخاري 6116) | Why did the Prophet ﷺ advise a man who asked him for advice not to get angry, and repeat it several times? |
+| كتاب المعلم U02.L02 | «الحديث صحيح (مسلم 1007)… أن في الإنسان 360 مفصلاً» | the Prophet ﷺ told us that a person has 360 joints |
+| كتاب المعلم U02.L02 | «الحديث يقول «المسلم من سلم المسلمون من لسانه ويده…»» (البخاري 10) | The hadith describes the Muslim as the one from whose tongue and hand other Muslims are safe |
+| كتاب المعلم U02.L02 | «لا ضرر ولا ضرار» (ابن ماجه 2341)؛ الممتحنة 8؛ المائدة 32 | the principle of “no harm and no harming in return”…; the verse of Al-Mumtaḥinah (8) on kindness and fairness…; the verse of Al-Māʾidah (32) that killing one soul unjustly is like killing all of humanity |
+| كتاب المعلم U03.L01 | «لكن النبي ﷺ أخبر أن في الجسد مضغة إذا صلحت صلح الجسد كله…» (البخاري 52) | the Prophet ﷺ told us that in the body there is a lump of flesh which, if it is sound, the whole body is sound, and that it is the heart (والمتن نفسه في الجواب باقٍ بالعربية) |
