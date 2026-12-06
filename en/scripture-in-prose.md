@@ -29,3 +29,7 @@
 | U06.L01 | «الآية تدعو الإنسان أن ينظر إلى طعامه…» (عبس 24) | The verse calls on people to look at their food: where it came from, and how it was made to grow for them |
 | U06.L01 | «لماذا الليل بالذات؟…» | the Prophet ﷺ taught us that the body has a right over its owner |
 | U06.L01 | «لماذا كان من أدب الطعام…» (البخاري 5376؛ مسلم 2022) | the Prophet ﷺ taught a boy to say Allah's name, eat with his right hand and eat from what is in front of him |
+| U06.L02 | «الحكم جاء في الآية…» (الأعراف 31؛ الترمذي 2380) — الحديث بين علامتي تنصيص في الأصل | the Prophet ﷺ taught that a person fills no vessel worse than their stomach, that a few mouthfuls to keep one's back straight are enough, and that if one must eat more, then a third is for food, a third for drink and a third for breath |
+| U06.L02 | «لا إسراف في الأكل والشرب (سورة الأعراف: الآية 31)» | No excess in eating and drinking (Surah Al-Aʿrāf, verse 31) |
+| U06.L02 | «لماذا أتوقف…» | the Prophet ﷺ made a third for food, a third for drink and a third for breath |
+| U06.L02 | «لماذا لا أضحك؟…» | a Muslim is a brother to a Muslim: he doesn't wrong him, let him down, or look down on him |
