@@ -14,3 +14,6 @@
 | U03.L03 | «المرض يصيب الجميع…» | the Prophet ﷺ taught that Allah has not sent down any illness without also sending down a cure for it |
 | U04.L01 | «نَفَسٌ يدخل ويخرج…» (البخاري 6412) | this is the health that the Prophet ﷺ said many people are short-changed in |
 | U04.L01 | «لماذا؟ لأن ما أضحك عليه…» | The Prophet ﷺ made keeping Muslims safe from one's tongue and hand a sign of a Muslim's Islam |
+| U04.L02 | «مئات الملايين من الحويصلات…» (النحل 18) | And in the verse in front of you: if we tried to count Allah's blessings, we could never number them. |
+| U04.L02 | «لماذا أطلب وأنا الصغير؟…» | the Prophet ﷺ forbade causing harm and answering harm with harm |
+| U04.L02 | «لماذا بالمرفق لا بالكف؟…» (أبو داود 5029) | when he sneezed he covered his mouth with his hand or his garment and lowered his voice |
