@@ -1,0 +1,7 @@
+{
+ "limbs": ["limb"],
+ "model": ["drawing"],
+ "observation": ["observ"],
+ "measurement": ["measur"],
+ "fair_test": ["fair comparison"]
+}

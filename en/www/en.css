@@ -1,9 +1,13 @@
 /* النسخة الإنجليزية: من اليسار إلى اليمين، وما في التطبيق العربي من نص عربي (الآيات والأحاديث والمصطلح العربي) يبقى من اليمين */
 body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
 #backBtn{font-size:0}#backBtn::after{content:'←';font-size:1.4rem}
-.verse .txt,.hadith .txt,.hadith .lead,.verse .lead+.txt{direction:rtl;text-align:right}
-.hadith .lead{direction:rtl;text-align:right}
+.verse .lead,.verse .txt:not(.quran),.hadith .lead,.hadith .txt{unicode-bidi:plaintext;text-align:start}
+.verse .txt.quran{direction:rtl}
 .en-mean{direction:ltr;text-align:left;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.18);font-size:1rem;line-height:1.55}
 .en-mean small{display:block;color:var(--muted,#555);margin-top:4px}
 .term-ar{font-family:var(--display);margin-inline-start:6px}
 .term-zh i{font-style:normal;color:var(--muted,#555)}
+/* المسرد (المولَّد والمؤلَّف يدوياً): الإنجليزية أولاً، ثم العربية، ثم الصينية */
+.card [data-say="en"]{order:-1;font-weight:700}
+[data-say="en"]::first-letter{text-transform:uppercase}
+.card [data-say="ar"]{direction:rtl;font-family:var(--display)}

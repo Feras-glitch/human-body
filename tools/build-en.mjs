@@ -36,24 +36,32 @@ function translateJS(src, where) {
   let ast; try { ast = acorn.parse(src, { ecmaVersion: 'latest', sourceType: 'script', allowHashBang: true }); }
   catch (e) { throw new Error(`${where}: تعذّر تحليل الشيفرة: ${e.message}`); }
   const edits = [];
+  /* المصطلح العربي يبقى عربياً: قيمة ar في كائن مصطلح (فيه zh) لا تُترجم، فالإنجليزية في en */
+  const keepAr = new Set();
+  walk.full(ast, n => { if (n.type !== 'ObjectExpression') return; const key = p => p.key && (p.key.name ?? p.key.value);
+    if (!n.properties.some(p => key(p) === 'zh')) return; for (const p of n.properties) { if (key(p) === 'ar' && p.value?.type === 'Literal') keepAr.add(p.value.start);
+      /* صيغ المطابقة العربية (match) لا تُترجم: الإنجليزية في en/terms-match.json */
+      if (key(p) === 'match' && p.value?.type === 'ArrayExpression') for (const e of p.value.elements) if (e?.type === 'Literal') keepAr.add(e.start); } });
   walk.full(ast, n => {
+    if (n.type === 'Literal' && keepAr.has(n.start)) return;
     if (n.type === 'Literal' && typeof n.value === 'string' && AR.test(n.value)) {
       const t = tr(n.value, where); if (t !== n.value) edits.push([n.start, n.end, esc(t)]);
     } else if (n.type === 'TemplateLiteral' && n.quasis.some(q => AR.test(q.value.cooked ?? ''))) {
       const key = n.quasis.map((q, i) => (q.value.cooked ?? q.value.raw) + (i < n.expressions.length ? `{{${i}}}` : '')).join('');
       const t = tr(key, where); if (t === key) return;
-      const exprs = n.expressions.map(e => src.slice(e.start, e.end));
-      const out = escTpl(t).replace(/\{\{(\d+)\}\}/g, (m, i) => { if (exprs[+i] === undefined) throw new Error(`${where}: علامة {{${i}}} لا مقابل لها في: ${key.slice(0, 60)}`); return '${' + exprs[+i] + '}'; });
-      edits.push([n.start, n.end, '`' + out + '`']);
+      edits.push([n.start, n.end, null, { text: escTpl(t), exprs: n.expressions.map(e => [e.start, e.end]), key }]);
     }
   });
-  return applyEdits(src, edits);
-}
-// القالب داخل قالب: يُطبَّق الأوسع ويُترك ما بداخله (يُترجم الأوسع كاملاً بمفتاحه)
-function applyEdits(src, edits) {
-  edits.sort((a, b) => a[0] - b[0] || b[1] - a[1]); const keep = []; let end = -1;
-  for (const e of edits) { if (e[0] >= end) { keep.push(e); end = e[1]; } }
-  let out = ''; let p = 0; for (const [s, e, r] of keep) { out += src.slice(p, s) + r; p = e; } return out + src.slice(p);
+  /* ما بداخل ${…} في قالب مترجَم يُترجم هو أيضاً: تُطبَّق التعديلات تداخلاً */
+  edits.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  const render = (from, to) => { let out = '', p = from;
+    for (let i = 0; i < edits.length; i++) { const [s0, e0, r, tpl] = edits[i]; if (s0 < p || e0 > to || s0 < from) continue;
+      out += src.slice(p, s0);
+      if (tpl) out += '`' + tpl.text.replace(/\{\{(\d+)\}\}/g, (m, k) => { const x = tpl.exprs[+k]; if (!x) throw new Error(`${where}: علامة {{${k}}} لا مقابل لها في: ${tpl.key.slice(0, 60)}`); return '${' + render(x[0], x[1]) + '}'; }) + '`';
+      else out += r;
+      p = e0; }
+    return out + src.slice(p, to); };
+  return render(0, src.length);
 }
 /* صفحات HTML: الشيفرة المضمّنة، والنصوص بين الوسوم، وقيم title وalt وaria-label وplaceholder */
 function translateHTML(html, where) {
@@ -86,6 +94,8 @@ const enEsc = s => String(s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 const enVerse = k => { const t = FAITH_EN.q[k]; return t ? \`<div class="en-mean" lang="en">\${enEsc(t.en)}\${t.fn ? '<small>'+enEsc(t.fn)+'</small>' : ''}<small>Translation of the meanings: \${enEsc(FAITH_EN.qsrc)}</small></div>\` : ''; };
 const enHadith = k => { const t = FAITH_EN.h[k]; return t ? \`<div class="en-mean" lang="en">\${enEsc(t.en)}\${t.src ? '<small>'+enEsc(t.src)+'</small>' : ''}</div>\` : ''; };
 const enHadithText = k => (FAITH_EN.h[k] || {}).en || '';
+/* صيغ إضافية لكل مصطلح إنجليزي يُعرف بها أول ذكره (en/terms-match.json) */
+const EN_MATCH = ${existsSync('en/terms-match.json') ? readFileSync('en/terms-match.json', 'utf8').trim() : '{}'};
 `); }
 
 /* 2) تعديلات الشيفرة الخاصة بالإنجليزية: قبل الترجمة، على النص العربي كما هو في المصدر */

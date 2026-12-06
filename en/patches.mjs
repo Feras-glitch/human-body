@@ -40,6 +40,25 @@ export const PATCHES = [
   { why: 'نطق ترجمة حديث الافتتاح والختام', file: 'lesson-runtime.js',
     find: "else speak([tx(f.lead||SAY.prophet_said), tx(QT(f)+'.'), tx(f.reflection), ...cardsSay]);",
     replace: "else speak([enHadithText(f.hadith_key), tx(f.reflection), ...cardsSay]);" },
+  /* التعريف عند أول ذكر: يُبحث عن المصطلح الإنجليزي وصيغه (match المترجمة) في نص المشهد الإنجليزي، من أول الكلمة */
+  { why: 'صيغ المصطلح بالإنجليزية', file: 'lesson-runtime.js',
+    find: "const FORMS = LD.concepts.map(c=>({c, forms:[c.term.ar, ...(c.term.match||[])].map(_stem).filter(f=>f.length>=3)}));",
+    replace: "const FORMS = LD.concepts.map(c=>({c, forms:[c.term.en, ...((typeof EN_MATCH!=='undefined'&&EN_MATCH[c.id])||[])].map(f=>String(f||'').toLowerCase().trim()).filter(f=>f.length>=3).map(f=>new RegExp('(^|[^a-z])'+f.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&'))) }));" },
+  { why: 'نص المشهد بحروف صغيرة', file: 'lesson-runtime.js',
+    find: ".join(' ')).join(' ')); const toShow=[];", replace: ".join(' ')).join(' ')).toLowerCase(); const toShow=[];" },
+  { why: 'مطابقة المصطلح من أول الكلمة', file: 'lesson-runtime.js', count: 2,
+    find: "forms.some(f=>text.includes(f))", replace: "forms.some(f=>f.test(text))" },
+  /* آيات وأحاديث مكتوبة يدوياً في مشاهد الوحدة الأولى: معناها تحتها (ما أُقرّ وحده) */
+  { why: 'معنى الإسراء 36 في مشهد U01.L01', file: 'scenes/U01.L01.js',
+    find: "<div class=\"ref\">[سورة ${V?V.surah_ar:'الإسراء'}: الآية ${V?V.ayah:36}]</div>",
+    replace: "<div class=\"ref\">[سورة ${V?V.surah_ar:'الإسراء'}: الآية ${V?V.ayah:36}]</div>${enVerse('17:36')}" },
+  { why: 'معنى الحجرات 6 في مشهد U01.L02', file: 'scenes/U01.L02.js',
+    find: '<div class="ref">[سورة الحجرات: الآية 6]</div>', replace: "<div class=\"ref\">[سورة الحجرات: الآية 6]</div>${enVerse('49:6')}" },
+  { why: 'ترجمة حديث مسلم المقدمة 5 في مشهد U01.L02', file: 'scenes/U01.L02.js',
+    find: '<div class="ref">مسلم، المقدمة 5 — حديث صحيح</div>', replace: "<div class=\"ref\">مسلم، المقدمة 5 — حديث صحيح</div>${enHadith('muslim:intro-5')}" },
+  { why: 'نطق ترجمة الحديث لا متنه العربي', file: 'scenes/U01.L02.js',
+    find: "speak('وعن أبي هريرة رضي الله عنه، عن النبي صلى الله عليه وسلم قال: كفى بالمرء كذباً أن يحدّث بكل ما سمع. رواه مسلم.')",
+    replace: "speak(enHadithText('muslim:intro-5'))" },
   /* التواريخ بالإنجليزية: كل toLocale…('ar') و('ar-EG') في الصفحتين */
   { why: 'التواريخ بالإنجليزية', file: ['index.html', 'review.html'], re: /toLocale(Date|Time)?String\('ar(?:-EG)?'/g, replace: "toLocale$1String('en'" },
 ];
