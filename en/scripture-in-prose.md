@@ -12,3 +12,5 @@
 |---|---|---|
 | U03.L03 | «تعلّمنا أن خلايا الدم تدافع…» (البخاري 5678، 1240) | the Prophet ﷺ taught that Allah has not sent down any illness without also sending down a cure for it (al-Bukhārī 5678) … listed visiting the sick among the rights a Muslim has over another Muslim |
 | U03.L03 | «المرض يصيب الجميع…» | the Prophet ﷺ taught that Allah has not sent down any illness without also sending down a cure for it |
+| U04.L01 | «نَفَسٌ يدخل ويخرج…» (البخاري 6412) | this is the health that the Prophet ﷺ said many people are short-changed in |
+| U04.L01 | «لماذا؟ لأن ما أضحك عليه…» | The Prophet ﷺ made keeping Muslims safe from one's tongue and hand a sign of a Muslim's Islam |
