@@ -115,3 +115,5 @@
 | U11.L01 | «في هذا الدرس نرى أجهزة الجسم تعمل معاً…» (مسلم 2586) | believers, in their love, mercy and kindness to one another, are like one body; when one part aches, the whole body aches for it |
 | U11.L01 | «عرفنا اليوم أن الجسم يقوى…» (البخاري 6412) | two blessings that many people neglect and don't make proper use of: health and free time |
 | U11.L01 | «لماذا أوقف اللعب من أجل زميل واحد؟…» (مسلم 2586) | just as the whole body responds to one part of it, we stand with our friend |
+| U11.L02 | «في الآية التي أمامك نهيان…» (النساء 29) | two prohibitions: on taking people's property wrongfully, and on a person killing themselves, and it ends by saying that Allah is merciful to us |
+| U11.L02 | «عرفنا اليوم أن الدخان يؤذي صاحبه…» (ابن ماجه 2341) | a Muslim doesn't harm himself, and doesn't harm others |
