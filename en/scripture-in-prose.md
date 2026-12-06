@@ -20,3 +20,5 @@
 | U04.L03 | «قال النبي ﷺ: «لا ضرر ولا ضرار»…» (ابن ماجه 2341) — الحديث بين علامتي تنصيص في الأصل | The Prophet ﷺ laid down the rule that there is to be no harming, and no harming in return. |
 | U04.L03 | «لماذا لا أسكت؟…» | the Prophet ﷺ forbade causing harm and answering harm with harm |
 | U04.L03 | «لماذا أبقى؟…» | when the Prophet ﷺ sneezed, he covered his mouth with his hand or his garment and lowered his voice |
+| U05.L01 | «لماذا لا أنزع القشرة؟…» (إشارة إلى آية) | Allah the Exalted has called us to look within ourselves |
+| U05.L01 | «لماذا لا أخترع رقماً؟…» | The Prophet ﷺ counted someone who passes on everything they hear without checking as falling into lying |
