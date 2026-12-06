@@ -26,3 +26,6 @@
 | U05.L03 | «تتبعنا لقمة واحدة…» (البقرة 172) | The verse in front of you has two things in it: that we eat of the good things, and that we thank Allah |
 | U05.L03 | «لماذا أشرح…» (البخاري 3461) | the Prophet ﷺ told us to pass on from him even a little |
 | U05.L03 | «لماذا أتدخل؟…» (الحجرات 11؛ مسلم 2564) | Allah forbade us in Surah Al-Ḥujurāt (verse 11) from calling each other by offensive nicknames … a Muslim is a brother to a Muslim: he doesn't wrong him, let him down, or look down on him |
+| U06.L01 | «الآية تدعو الإنسان أن ينظر إلى طعامه…» (عبس 24) | The verse calls on people to look at their food: where it came from, and how it was made to grow for them |
+| U06.L01 | «لماذا الليل بالذات؟…» | the Prophet ﷺ taught us that the body has a right over its owner |
+| U06.L01 | «لماذا كان من أدب الطعام…» (البخاري 5376؛ مسلم 2022) | the Prophet ﷺ taught a boy to say Allah's name, eat with his right hand and eat from what is in front of him |
