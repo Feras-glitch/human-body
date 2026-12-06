@@ -17,3 +17,6 @@
 | U04.L02 | «مئات الملايين من الحويصلات…» (النحل 18) | And in the verse in front of you: if we tried to count Allah's blessings, we could never number them. |
 | U04.L02 | «لماذا أطلب وأنا الصغير؟…» | the Prophet ﷺ forbade causing harm and answering harm with harm |
 | U04.L02 | «لماذا بالمرفق لا بالكف؟…» (أبو داود 5029) | when he sneezed he covered his mouth with his hand or his garment and lowered his voice |
+| U04.L03 | «قال النبي ﷺ: «لا ضرر ولا ضرار»…» (ابن ماجه 2341) — الحديث بين علامتي تنصيص في الأصل | The Prophet ﷺ laid down the rule that there is to be no harming, and no harming in return. |
+| U04.L03 | «لماذا لا أسكت؟…» | the Prophet ﷺ forbade causing harm and answering harm with harm |
+| U04.L03 | «لماذا أبقى؟…» | when the Prophet ﷺ sneezed, he covered his mouth with his hand or his garment and lowered his voice |
