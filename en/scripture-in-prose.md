@@ -70,3 +70,8 @@
 | U08.L04 | «لماذا أهدأ قبل أن أتكلم؟…» (البخاري 6116) | a man asked the Prophet ﷺ for advice, and he advised him not to get angry, and repeated it several times |
 | U08.L04 | «لماذا لا يجوز ولو كان مزاحاً؟…» (مسلم 2616) | whoever points a piece of iron at his brother, the angels curse him until he puts it down, even if it's his full brother |
 | U08.L04 | أسئلة وتغذية راجعة وبطاقة «الحكم» في مشهد «مزاح أم ترويع» | the Prophet ﷺ forbade … (paraphrase, several places) |
+| U08.L05 | «تنام كل ليلة ساعات طويلة…» (النبأ 9) | sleep is one of Allah's blessings to us, and the meaning of “subāt” according to the commentators is: rest in which a person stops striving |
+| U08.L05 | «عرفنا اليوم أن الدماغ يحتاج النوم…» (البخاري 1975) | the Companion ʿAbdullāh ibn ʿAmr used to fast all day and pray all night, so the Prophet ﷺ told him to pray and to sleep, and told him that his body had a right over him and his eye had a right over him |
+| U08.L05 | «لماذا أنام بدل أن أسهر؟…» (البخاري 1975) | the Prophet ﷺ told a Companion who stayed up all night in worship to pray and to sleep, and told him that his body had a right over him |
+| U08.L05 | «لماذا أراجع ما حفظته جيداً؟…» (مسلم 791) | the Prophet ﷺ told us to keep up the Quran, and compared the way it slips away from someone who leaves it to the way camels slip away from the ropes they're tied with |
+| U08.L05 | جواب نموذجي «يقرأ جزءاً ثم يغلق المصحف…» | the Prophet ﷺ told us to keep up the Quran because it slips away from whoever leaves it |
