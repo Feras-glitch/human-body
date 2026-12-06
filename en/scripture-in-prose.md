@@ -125,3 +125,4 @@
 | U11.L04 | «…وفي الآية التي أمامك أن الله خلقنا من الأرض وجعلنا نعمرها…» (هود 61) | The verse in front of you says that Allah created us from the earth and gave us the task of building it up. |
 | U11.L04 | «…وفي الآية في البطاقة نهي عن اتباع ما ليس لنا به علم…» (الإسراء 36) | the verse on the card forbids following what we have no knowledge of, and says that hearing, sight and the heart will be asked about it. |
 | U11.L04 | «…العلم الذي يُنتفع به من الأعمال التي يبقى أجرها…» (مسلم 1631) | knowledge that people benefit from is one of the deeds whose reward lasts after the person has gone, as in the hadith on the card. |
+| المراجعة (U08) | «لماذا نصح النبي ﷺ من طلب وصية أن لا يغضب، ورددها مراراً؟…» (البخاري 6116) | Why did the Prophet ﷺ advise a man who asked him for advice not to get angry, and repeat it several times? |
