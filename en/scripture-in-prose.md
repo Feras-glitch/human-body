@@ -46,3 +46,5 @@
 | U06.L06 | «عرفنا اليوم ماذا نأكل…» (حديث عمر بن أبي سلمة) | we say Allah's name, eat with the right hand, and eat from what is in front of us |
 | U06.L06 | «لماذا لا أعيب طعاماً…» (البخاري 5409) | the Prophet ﷺ never found fault with any food … if he liked it he ate it, and if he disliked it he left it |
 | U06.L06 | «لماذا لا أشرب ما أحب…» | excess in eating and drinking is forbidden, as in the verse on the card |
+| U07.L01 | «في كل يوم يمرّ في كليتيك…» | the verse in front of you says that if we tried to count the blessings, we couldn't number them |
+| U07.L01 | «لماذا يتعبها الغسيل…» (البخاري 5649) | the Prophet ﷺ commanded visiting the sick, along with feeding the hungry and freeing the captive |
