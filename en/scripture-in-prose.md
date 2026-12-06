@@ -55,3 +55,6 @@
 | U07.L03 | «الماء نعمة نشربها ونتطهر بها…» (البخاري 201؛ مسلم 325) | The Prophet ﷺ used to make wuḍūʾ with a small amount of it, a mudd … and would wash his whole body with four to five mudds |
 | U07.L03 | «لماذا الماء والعصير ألذ؟…» (آية الأعراف 31 في البطاقة) | the verse on the card has a clear ruling: we eat and drink, and don't go to excess |
 | U07.L03 | «لماذا أتنفس خارج الإناء؟…» (مسلم 2028) | the Prophet ﷺ used to drink in three goes: he moved the vessel away from his mouth, breathed, then went back; and he forbade breathing into the vessel |
+| U08.L01 | «وُلد كل واحد منا لا يعرف اسمه…» (النحل 78) | Allah brought us out of our mothers' wombs knowing nothing, and gave us the means of knowledge, so that we might be thankful |
+| U08.L01 | «لماذا أتوقف وأنا أشعر أني بخير…» (حديث «لا ضرر ولا ضرار» في البطاقة) | the Prophet ﷺ forbade harm and forbade answering harm with harm, as on the card |
+| U08.L01 | «لماذا لا نضع شيئاً في فمه…» (مسلم 2564 في البطاقة) | the Prophet ﷺ made the Muslim a brother to the Muslim, who does not wrong him, let him down or look down on him, as on the card |
