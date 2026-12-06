@@ -61,3 +61,6 @@
 | U08.L02 | «تعلّمت اليوم أن ما تراه يصنعه الدماغ…» (الإسراء 36) | The verse in front of you forbids us to follow what we have no knowledge of, and tells us that a person is answerable for their hearing, their sight and their heart |
 | U08.L02 | «لماذا أنظر إلى البعيد؟…» (حديث عبد الله بن عمرو «إن لعينك عليك حقاً» في البطاقة) | the Prophet ﷺ told him that his eye had a right over him, as on the card |
 | U08.L02 | «لماذا تساعده النظارة ولا تضره؟…» (الحجرات 11 في البطاقة) | Allah forbade mocking people and calling them by nicknames they dislike, as in the verse on the card; perhaps he is better than the one who mocks him |
+| U08.L03 | «تعلّمت اليوم أن الطعم ذوق وشم معاً…» (البخاري 5409) | the Prophet ﷺ never found fault with food: if he liked it he ate it, and if he didn't, he left it without a bad word about it |
+| U08.L03 | «لماذا لا أشعر بالأذى؟…» (حديث «لا ضرر ولا ضرار» في البطاقة) | the Prophet ﷺ forbade harm, as on the card |
+| U08.L03 | «لماذا أواجهه؟…» (حديث «المسلم من سلم المسلمون من لسانه ويده» في البطاقة) | the Prophet ﷺ made the Muslims being safe from a Muslim's tongue and hand a sign of his Islam, as on the card |
