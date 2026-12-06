@@ -64,3 +64,9 @@
 | U08.L03 | «تعلّمت اليوم أن الطعم ذوق وشم معاً…» (البخاري 5409) | the Prophet ﷺ never found fault with food: if he liked it he ate it, and if he didn't, he left it without a bad word about it |
 | U08.L03 | «لماذا لا أشعر بالأذى؟…» (حديث «لا ضرر ولا ضرار» في البطاقة) | the Prophet ﷺ forbade harm, as on the card |
 | U08.L03 | «لماذا أواجهه؟…» (حديث «المسلم من سلم المسلمون من لسانه ويده» في البطاقة) | the Prophet ﷺ made the Muslims being safe from a Muslim's tongue and hand a sign of his Islam, as on the card |
+| U08.L04 | «قضية المقلب المرعب…» (أبو داود 5004، في آخر الدرس) | the Prophet ﷺ forbade a Muslim to frighten his brother, even as a joke, as in the hadith at the end of the lesson |
+| U08.L04 | «قال أحمد: المقلب المرعب مزاح…» (جواب نموذجي) | the Prophet ﷺ forbade frightening a Muslim, even as a joke |
+| U08.L04 | «عرفنا اليوم بالعلم ما يفعله الفزع…» (أبو داود 5004؛ ابن ماجه 2341) | one of the Companions fell asleep on a journey, and some of his companions took his rope, so he woke up frightened; and the Prophet ﷺ forbade a Muslim to frighten his brother … as in his ﷺ forbidding of harm |
+| U08.L04 | «لماذا أهدأ قبل أن أتكلم؟…» (البخاري 6116) | a man asked the Prophet ﷺ for advice, and he advised him not to get angry, and repeated it several times |
+| U08.L04 | «لماذا لا يجوز ولو كان مزاحاً؟…» (مسلم 2616) | whoever points a piece of iron at his brother, the angels curse him until he puts it down, even if it's his full brother |
+| U08.L04 | أسئلة وتغذية راجعة وبطاقة «الحكم» في مشهد «مزاح أم ترويع» | the Prophet ﷺ forbade … (paraphrase, several places) |
