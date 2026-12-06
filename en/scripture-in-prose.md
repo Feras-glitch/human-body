@@ -58,3 +58,6 @@
 | U08.L01 | «وُلد كل واحد منا لا يعرف اسمه…» (النحل 78) | Allah brought us out of our mothers' wombs knowing nothing, and gave us the means of knowledge, so that we might be thankful |
 | U08.L01 | «لماذا أتوقف وأنا أشعر أني بخير…» (حديث «لا ضرر ولا ضرار» في البطاقة) | the Prophet ﷺ forbade harm and forbade answering harm with harm, as on the card |
 | U08.L01 | «لماذا لا نضع شيئاً في فمه…» (مسلم 2564 في البطاقة) | the Prophet ﷺ made the Muslim a brother to the Muslim, who does not wrong him, let him down or look down on him, as on the card |
+| U08.L02 | «تعلّمت اليوم أن ما تراه يصنعه الدماغ…» (الإسراء 36) | The verse in front of you forbids us to follow what we have no knowledge of, and tells us that a person is answerable for their hearing, their sight and their heart |
+| U08.L02 | «لماذا أنظر إلى البعيد؟…» (حديث عبد الله بن عمرو «إن لعينك عليك حقاً» في البطاقة) | the Prophet ﷺ told him that his eye had a right over him, as on the card |
+| U08.L02 | «لماذا تساعده النظارة ولا تضره؟…» (الحجرات 11 في البطاقة) | Allah forbade mocking people and calling them by nicknames they dislike, as in the verse on the card; perhaps he is better than the one who mocks him |
