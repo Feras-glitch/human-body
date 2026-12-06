@@ -94,3 +94,6 @@
 | U09.L05 | «عرفنا اليوم أن الدواء نافع إذا أُخذ كما ينبغي…» (ابن ماجه 2341) | The hadith on the card is a great rule: we don't harm ourselves and we don't harm others |
 | U09.L05 | «لماذا أنتظر الكبير وأنا متعب؟…» (البخاري 5678) | Allah has made a cure for every disease, as in the hadith on the card |
 | U09.L05 | «لماذا لا أشرب مثلهم؟…» (مسلم 2664) | I'm keen on what benefits me, seek Allah's help and don't give up, as in the hadith on the card |
+| U10.L01 | «وُلد كل واحد منا صغيراً…» (النحل 78) | Allah brought us out of our mothers' wombs knowing nothing, then gave us the means to learn, so that we might be thankful |
+| U10.L01 | «عرفنا اليوم أن الطول أكثره وراثة…» (مسلم 2664) | be keen on what benefits you, and don't give up … and in each there is good |
+| U10.L01 | «لماذا لا يجعل الطول أحداً أفضل؟…» (الحجرات 13 في البطاقة) | Allah made people into nations and tribes so they would get to know one another, and the most honoured of them in His sight is the most mindful of Him, not the tallest |
