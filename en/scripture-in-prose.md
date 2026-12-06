@@ -75,3 +75,7 @@
 | U08.L05 | «لماذا أنام بدل أن أسهر؟…» (البخاري 1975) | the Prophet ﷺ told a Companion who stayed up all night in worship to pray and to sleep, and told him that his body had a right over him |
 | U08.L05 | «لماذا أراجع ما حفظته جيداً؟…» (مسلم 791) | the Prophet ﷺ told us to keep up the Quran, and compared the way it slips away from someone who leaves it to the way camels slip away from the ropes they're tied with |
 | U08.L05 | جواب نموذجي «يقرأ جزءاً ثم يغلق المصحف…» | the Prophet ﷺ told us to keep up the Quran because it slips away from whoever leaves it |
+| U08.L06 | «في الحديث الذي في البطاقة أن الله لا ينظر إلى صورنا…» (مسلم 2564) | Allah doesn't look at our looks or our wealth, but at our hearts and our deeds |
+| U08.L06 | «عرفنا اليوم أن المشاعر طبيعية…» (البخاري 2442) | a Muslim is a brother to a Muslim; he doesn't wrong him or abandon him to someone who hurts him, and whoever relieves his brother of a hardship, Allah will relieve him |
+| U08.L06 | «لماذا أتدخل وليس الأمر عني؟…» (الحجرات 11 في البطاقة) | the verse on the card forbids us to mock people, since the one we mock may be better than us |
+| U08.L06 | «لماذا لا أصرخ وأنا محق في غضبي؟…» (البخاري 6116) | the Prophet ﷺ advised a man not to get angry and repeated it |
