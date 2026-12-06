@@ -83,3 +83,5 @@
 | U08.L07 | «عرفنا اليوم أن الشاشة فيها نفع…» (مسلم 2664) | be keen on what benefits you, seek Allah's help, and don't give up |
 | U08.L07 | «لماذا أترك الهاتف وأنا أحبه؟…» (آية النوم في البطاقة) | sleep is a rest that Allah made for us, as in the verse on the card |
 | U08.L07 | «لماذا لا أقضي العطلة على الشاشة…» (البخاري 6412) | health and free time are two blessings that many people neglect, as in the hadith on the card |
+| U09.L01 | «انظر حولك في الصف أو في المسجد…» (الروم 22) | The verse in front of you makes the differences in people's languages and colours one of Allah's signs, along with the creation of the heavens and the earth, and says that people of knowledge see signs in them |
+| U09.L01 | «لماذا لا يجعل اللون أحداً أفضل؟…» (الحجرات 13 في البطاقة) | Allah made people into nations and tribes so they would get to know one another, and the most honoured of them in His sight is the most mindful of Him |
