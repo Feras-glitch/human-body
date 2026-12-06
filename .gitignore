@@ -10,3 +10,4 @@ packaging/android/signing/*.jks
 packaging/android/signing/keystore.properties
 build/.pdf-test-*/
 studio/data.js
+build/en-missing.json
