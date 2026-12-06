@@ -132,3 +132,4 @@
 | كتاب المعلم U03.L01 | «لكن النبي ﷺ أخبر أن في الجسد مضغة إذا صلحت صلح الجسد كله…» (البخاري 52) | the Prophet ﷺ told us that in the body there is a lump of flesh which, if it is sound, the whole body is sound, and that it is the heart (والمتن نفسه في الجواب باقٍ بالعربية) |
 | كتاب المعلم U08.L04 | «حديث أبي داود 5004… ونهي النبي ﷺ عن ترويع المسلم؛ ومسلم 2616…؛ والبخاري 6116 «لا تغضب»» | the Prophet ﷺ forbidding frightening a Muslim; … pointing a piece of iron, even at one's own brother; Al-Bukhārī 6116, the hadith telling a man not to get angry |
 | كتاب المعلم U08.L05 | «البخاري 1975 (للجسد والعين حق؛ قم ونم)، ومسلم 791 (تعاهد القرآن)» | Al-Bukhārī 1975 (your body and your eyes have a right over you; stand in prayer, and also sleep), and Muslim 791 (keeping up with what you've memorised of the Qur'an) |
+| كتاب المعلم U09.L03 (القيم) | «الطهارة من الإيمان، والنظافة عادة يومية» (مسلم 223) | Purification is part of faith, and cleanliness is a daily habit |

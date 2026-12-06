@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<g transform="translate(640 640)">
+<circle cx="170" cy="170" r="185" fill="#fff" stroke="#2F5DA8" stroke-width="18"/>
+<circle cx="170" cy="170" r="120" fill="#CFE3FF" stroke="#1F3F78" stroke-width="12"/>
+<ellipse cx="170" cy="170" rx="55" ry="120" fill="none" stroke="#1F3F78" stroke-width="10"/>
+<path d="M50 170 H290 M70 110 Q170 130 270 110 M70 230 Q170 210 270 230" stroke="#1F3F78" stroke-width="10" fill="none" stroke-linecap="round"/>
+</g></svg>

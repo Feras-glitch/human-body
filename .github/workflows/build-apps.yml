@@ -56,6 +56,8 @@ jobs:
           echo "6cea1df3efb77103ac3e2beb9bf4718964b0e0869ab16d39d29d5cbae1c147ad  android-platforms/android-34/android.jar" | sha256sum -c -
       - name: Build Windows (installer and portable)
         run: ELECTRON_ZIP="$DL/electron-v45.3.0-win32-x64.zip" NSIS_DIR="$DL/nsis" PEFILE_DIR="$DL/pefile" bash packaging/build-windows.sh
+      - name: Build Windows, English edition (a separate third app)
+        run: ELECTRON_ZIP="$DL/electron-v45.3.0-win32-x64.zip" NSIS_DIR="$DL/nsis" PEFILE_DIR="$DL/pefile" bash packaging/build-en-windows.sh
       - name: Build Android (signed with the project key)
         env:
           KS_PW: ${{ secrets.HB_KEYSTORE_PASSWORD }}
@@ -67,19 +69,22 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in ci/release.jks.enc -out "$HB_KEYSTORE" -pass env:KS_PW
           ANDROID_JAR="$DL/android-platforms/android-34/android.jar" AAPT2="$DL/aapt2_64" D8_JAR="$DL/lib/jadx-1.5.1-all.jar" SIGNER_JAR="$DL/uber-apk-signer-1.3.0.jar" bash packaging/build-android.sh
           ANDROID_JAR="$DL/android-platforms/android-34/android.jar" AAPT2="$DL/aapt2_64" D8_JAR="$DL/lib/jadx-1.5.1-all.jar" SIGNER_JAR="$DL/uber-apk-signer-1.3.0.jar" bash packaging/build-mom-android.sh
+          ANDROID_JAR="$DL/android-platforms/android-34/android.jar" AAPT2="$DL/aapt2_64" D8_JAR="$DL/lib/jadx-1.5.1-all.jar" SIGNER_JAR="$DL/uber-apk-signer-1.3.0.jar" bash packaging/build-en-android.sh
           rm -rf "$RUNNER_TEMP/keys"
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          GOT=$("$BT/apksigner" verify --print-certs dist/HumanBody-Android-*.apk | grep 'SHA-256 digest' | head -1 | awk '{print $NF}')
-          echo "بصمة التوقيع: $GOT"
-          [ "$GOT" = "$(cat ci/release-cert.sha256)" ] || { echo "::error::بصمة التوقيع لا تطابق البصمة المعتمدة"; exit 1; }
+          for A in dist/HumanBody-Android-*.apk dist/HumanBody-English-Android-*.apk; do
+            GOT=$("$BT/apksigner" verify --print-certs "$A" | grep 'SHA-256 digest' | head -1 | awk '{print $NF}')
+            echo "بصمة التوقيع ($A): $GOT"
+            [ "$GOT" = "$(cat ci/release-cert.sha256)" ] || { echo "::error::بصمة التوقيع لا تطابق البصمة المعتمدة: $A"; exit 1; }
+          done
       - name: Publish a draft release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           V="$(node -p "require('./packaging/desktop/package.json').version")"
           C="$(git rev-parse --short HEAD)"; TAG=draft-latest
-          cd dist && { cp ../build/pdf/mom-zh.pdf HumanBody-MomGuide-zh.pdf && ls -1 HumanBody-*.apk HumanBody-*Setup.exe HumanBody-*portable.zip HumanBody-MomGuide-zh.pdf 2>/dev/null > files.txt || true; } && sha256sum $(cat files.txt) > SHA256SUMS.txt
+          cd dist && { cp ../build/pdf/mom-zh.pdf HumanBody-MomGuide-zh.pdf && (cd ../build/en/pdf && rm -f ../../../dist/HumanBody-English-Books.zip && zip -q -9 ../../../dist/HumanBody-English-Books.zip *.pdf) && ls -1 HumanBody-*.apk HumanBody-*Setup.exe HumanBody-*portable.zip HumanBody-MomGuide-zh.pdf HumanBody-English-Books.zip 2>/dev/null > files.txt || true; } && sha256sum $(cat files.txt) > SHA256SUMS.txt
           gh release delete "$TAG" -y --cleanup-tag 2>/dev/null || true
           gh release create "$TAG" $(cat files.txt) SHA256SUMS.txt --prerelease --target "$GITHUB_SHA" \
             --title "رحلة داخل جسمي $V — مسودة للتجربة ($C)" \
-            --notes "مسودة غير معتمدة للتجربة في البيت، من الإيداع $C. أندرويد: ثبّت ملف .apk. ويندوز: Setup.exe للتثبيت، أو portable.zip بلا تثبيت. دليل الأم بالصينية تطبيق مستقل: HumanBody-MomGuide-zh-*.apk، وكتابه PDF."
+            --notes "مسودة غير معتمدة للتجربة في البيت، من الإيداع $C. أندرويد: ثبّت ملف .apk. ويندوز: Setup.exe للتثبيت، أو portable.zip بلا تثبيت. دليل الأم بالصينية تطبيق مستقل: HumanBody-MomGuide-zh-*.apk، وكتابه PDF. النسخة الإنجليزية (Journey Inside My Body) تطبيق مستقل ثالث: HumanBody-English-*، وكتبها PDF في HumanBody-English-Books.zip؛ ترجمات الآيات والأحاديث فيها لا تظهر قبل اعتماد صاحب المشروع."

@@ -47,7 +47,7 @@ def unit_title(unit):
 
 def build(unit, kind, out, stamp):
     title = {'teacher': "Teacher's book", 'student-boy': 'Atlas notebook — boy', 'student-girl': 'Atlas notebook — girl'}[kind]
-    cover = (f"<div class='cover'><h1>A Journey Inside My Body</h1><div class='motto'>The human body for children aged 8–12</div>"
+    cover = (f"<div class='cover'><h1>Journey Inside My Body</h1><div class='motto'>The human body for children aged 8–12</div>"
              f"<div class='motto'>Knowledge that benefits · learn · understand · apply · share</div>"
              f"<h2>{unit} · {unit_title(unit)}</h2><h3>{title}</h3>"
              f"<div class='meta'>Draft for review · version {stamp['version']} · content fingerprint <span class='fp'>{stamp['hash']}</span> · {stamp['date']}<br>"

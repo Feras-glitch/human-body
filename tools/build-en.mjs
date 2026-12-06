@@ -10,7 +10,7 @@ import { join } from 'node:path';
 const req = createRequire(import.meta.url);
 /* محلّل الشيفرة acorn 8.18 (رخصة MIT) مضمَّن في tools/vendor ليعمل البناء بلا إنترنت */
 const acorn = req('./vendor/acorn.cjs'), walk = req('./vendor/acorn-walk.cjs');
-const OUT = process.argv[2] || 'dist/en-www', SRC = 'app/v2';
+const OUT = process.argv.slice(2).find((a) => !a.startsWith('--')) || 'dist/en-www', SRC = 'app/v2';
 const AR = /[؀-ۿ]/;
 
 /* الجداول: كل ملف في en/strings يحمل {"النص العربي": "English"}؛ القيمة الفارغة تعني «لم يُترجم بعد» */
@@ -125,6 +125,14 @@ for (const fp of files) {
   }
 }
 
+/* 3ب) بصمة النسخة الإنجليزية «en-…» (tools/build-info.mjs): لا تُثبَّت فيها حزمة تحديث عربية ولا العكس */
+if (existsSync(join(OUT, 'build-info.json'))) {
+  const bi = JSON.parse(readFileSync(join(OUT, 'build-info.json'), 'utf8'));
+  if (!String(bi.content).startsWith('en-')) bi.content = 'en-' + bi.content;
+  writeFileSync(join(OUT, 'build-info.json'), JSON.stringify(bi) + '\n');
+  writeFileSync(join(OUT, 'build-info.js'), `/* مولَّد: tools/build-info.mjs — لا يُعدَّل يدوياً */\nwindow.BUILD_INFO = ${JSON.stringify(bi)};\n`);
+}
+
 /* 4) التقرير: ما بقي بلا ترجمة (مرتّباً بملفه) وما في الجداول ولم يُستعمل */
 const byFile = {}; for (const [s, w] of missing) for (const f of w) (byFile[f] ||= []).push(s);
 const unused = [...MAP.keys()].filter(k => !used.has(k)).map(k => ({ file: ORIGIN.get(k), ar: k }));
@@ -132,3 +140,5 @@ mkdirSync('build', { recursive: true });
 writeFileSync('build/en-missing.json', JSON.stringify({ missing: byFile, unused }, null, 1));
 const nMiss = missing.size, nAll = nMiss + used.size;
 console.log(`${OUT}: ${used.size}/${nAll} نصاً مترجماً (${(100 * used.size / Math.max(1, nAll)).toFixed(1)}%)، بلا ترجمة ${nMiss}، وغير مستعمل في الجداول ${unused.length} — build/en-missing.json`);
+// --strict (الحزم وCI): لا تُبنى النسخة الإنجليزية ونص عربي فيها بلا ترجمة
+if (process.argv.includes('--strict') && nMiss) { console.error(`✗ ${nMiss} نصاً بلا ترجمة: انظر build/en-missing.json`); process.exit(1); }
