@@ -28,15 +28,20 @@ jobs:
           git diff --stat --exit-code -- app/v2 build ':!build/pdf'
       - run: npm test
       - run: npm run test:terms
-      # المشي الآلي في كل درس وكل اختبار، للولد والبنت
-      - run: node tools/walk-gen.js --fast
-      - run: node tools/walk-gen.js --fast --tests
       # الكتب المرفقة من المحتوى الحالي؟ تنبيه هنا، ومانع في بوابة الإصدار (tools/release-gate.sh)
       - run: node tools/check-books.mjs --warn
-  # النسخة الإنجليزية في عمل مستقل موازٍ: الفحص العربي وحده قرابة 43 دقيقة من حدّه 45
-  english:
+  # المشي الآلي في كل درس وكل اختبار، للولد والبنت، في أربعة أعمال متوازية (قرار صاحب المشروع 6 ديسمبر:
+  # الفحص في عمل واحد بلغ حدّه 45 دقيقة): الدروس والاختبارات، للعربية وللنسخة الإنجليزية.
+  # الإنجليزية: كل نص مترجم (--strict)، وبلا نص عربي ظاهر خارج الآيات والأحاديث والمصطلحات (AR_LEAK).
+  walk:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [ar, en]
+        part: [lessons, tests]
+    name: walk (${{ matrix.edition }}, ${{ matrix.part }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -45,11 +50,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      # كل نص مترجم، والمشي في كل درس واختبار بلا نص عربي ظاهر خارج الآيات والأحاديث والمصطلحات
-      - name: English edition
+      - name: English edition build, desktop shell and Android sources
+        if: matrix.edition == 'en'
         run: |
           node tools/build-en.mjs --strict
-          WALK_DIR=dist/en-www AR_LEAK=1 node tools/walk-gen.js --fast
-          WALK_DIR=dist/en-www AR_LEAK=1 node tools/walk-gen.js --fast --tests
           node tools/en-desktop.mjs dist/en-desktop
           python3 tools/en-android-src.py dist/en-android-src
+      - name: Walk
+        run: |
+          if [ "${{ matrix.edition }}" = en ]; then export WALK_DIR=dist/en-www AR_LEAK=1; fi
+          node tools/walk-gen.js --fast ${{ matrix.part == 'tests' && '--tests' || '' }}
