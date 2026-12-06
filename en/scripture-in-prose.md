@@ -51,3 +51,7 @@
 | U07.L02 | «حين يخرج البول نتخفف…» (أبو داود 30) | he would ask Allah for forgiveness in one word: ghufrānak |
 | U07.L02 | «لماذا أستأذن ولو استحييت؟…» | The Prophet ﷺ forbade praying while holding back urine or stools |
 | U07.L02 | «لماذا لا نضحك؟…» (الحجرات) | in Surah Al-Ḥujurāt Allah forbade us from mocking people, because the one we mock may be better than us |
+| U07.L03 | «الآية التي أمامك تسأل سؤالاً…» (الواقعة 68–70) | the two verses after it remind us that Allah is the One who sends it down from the clouds fresh, and could have made it salty if He willed, and they call on us to be thankful |
+| U07.L03 | «الماء نعمة نشربها ونتطهر بها…» (البخاري 201؛ مسلم 325) | The Prophet ﷺ used to make wuḍūʾ with a small amount of it, a mudd … and would wash his whole body with four to five mudds |
+| U07.L03 | «لماذا الماء والعصير ألذ؟…» (آية الأعراف 31 في البطاقة) | the verse on the card has a clear ruling: we eat and drink, and don't go to excess |
+| U07.L03 | «لماذا أتنفس خارج الإناء؟…» (مسلم 2028) | the Prophet ﷺ used to drink in three goes: he moved the vessel away from his mouth, breathed, then went back; and he forbade breathing into the vessel |
