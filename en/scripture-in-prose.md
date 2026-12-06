@@ -23,3 +23,6 @@
 | U05.L01 | «لماذا لا أنزع القشرة؟…» (إشارة إلى آية) | Allah the Exalted has called us to look within ourselves |
 | U05.L01 | «لماذا لا أخترع رقماً؟…» | The Prophet ﷺ counted someone who passes on everything they hear without checking as falling into lying |
 | U05.L02 | «لماذا لا أتركه؟…» | The Prophet ﷺ taught us that the body has a right over its owner |
+| U05.L03 | «تتبعنا لقمة واحدة…» (البقرة 172) | The verse in front of you has two things in it: that we eat of the good things, and that we thank Allah |
+| U05.L03 | «لماذا أشرح…» (البخاري 3461) | the Prophet ﷺ told us to pass on from him even a little |
+| U05.L03 | «لماذا أتدخل؟…» (الحجرات 11؛ مسلم 2564) | Allah forbade us in Surah Al-Ḥujurāt (verse 11) from calling each other by offensive nicknames … a Muslim is a brother to a Muslim: he doesn't wrong him, let him down, or look down on him |
