@@ -104,3 +104,7 @@
 | U10.L03 | «في الآية التي أمامك أدب من آداب البيت…» (النور 58) | young children ask permission before going in to their family at three times when people are alone: late at night before dawn, at the midday rest time, and after the night prayer |
 | U10.L03 | «الحديث في البطاقة يعلّمنا أن للجسم ستراً…» (مسلم 338) | nobody looks at another's private parts, and each person has their own cover and clothing, so nobody undresses in front of anyone, or lies skin against skin with them under one cover |
 | U10.L03 | «لماذا لا أضحك مع الآخرين؟…» (الحجرات 11 في البطاقة) | in the verse on the card there's a prohibition on mocking people, because the one we mock may be better than us |
+| U10.L04 | «في الآية التي أمامك تذكير بالبداية…» (النحل 78) | Allah brought us out of our mothers' wombs |
+| U10.L04 | «عرفنا اليوم أن الجسم يتغير في الكبر…» (الترمذي 1919) | we are merciful to the young and respectful to the old |
+| U10.L04 | «لماذا لا أقول ولو كلمة ضجر صغيرة؟…» (الإسراء 23–24) | Allah commanded kindness to parents, especially when they grow old, and that we speak to them in the best way and pray for them, as in the two verses on the card |
+| U10.L04 | «لماذا أقوم وأنا تعبت أيضاً؟…» (الترمذي 1919 في البطاقة) | respecting older people is part of our character, as in the hadith on the card |
