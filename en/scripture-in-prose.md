@@ -42,3 +42,7 @@
 | U06.L05 | «طعام الاثنين كافي الثلاثة» (سطر القيمة في موقف الحياة) | Shared food stretches further, as the Prophet ﷺ taught. |
 | U06.L05 | «لماذا أشارك…» — الحديث بين علامتي تنصيص في الأصل | he taught that food for two is enough for three, and food for three is enough for four |
 | U06.L05 | «لماذا أتكلم مع أمي…» (مسلم 55) | the Prophet ﷺ made sincere advice the heart of the religion |
+| U06.L06 | «في الآية التي أمامك دعوة…» | The verse in front of you calls us to eat of the good things Allah has provided for us, and to thank Him for them |
+| U06.L06 | «عرفنا اليوم ماذا نأكل…» (حديث عمر بن أبي سلمة) | we say Allah's name, eat with the right hand, and eat from what is in front of us |
+| U06.L06 | «لماذا لا أعيب طعاماً…» (البخاري 5409) | the Prophet ﷺ never found fault with any food … if he liked it he ate it, and if he disliked it he left it |
+| U06.L06 | «لماذا لا أشرب ما أحب…» | excess in eating and drinking is forbidden, as in the verse on the card |
