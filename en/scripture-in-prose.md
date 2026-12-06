@@ -91,3 +91,6 @@
 | U09.L04 | «الآية في البطاقة تجعل حرمة النفس الواحدة عظيمة…» (المائدة 32) | whoever saves one person's life is as if they had saved the lives of all people |
 | U09.L04 | «عرفنا اليوم أن الجدري قتل الناس قروناً…» (البخاري 5678) | Allah has not sent down any disease without sending down a cure for it |
 | U09.L04 | «لماذا الماء لا الزبدة؟…» (المائدة 32 في البطاقة) | protecting life is one of the greatest deeds, as in the verse on the card |
+| U09.L05 | «عرفنا اليوم أن الدواء نافع إذا أُخذ كما ينبغي…» (ابن ماجه 2341) | The hadith on the card is a great rule: we don't harm ourselves and we don't harm others |
+| U09.L05 | «لماذا أنتظر الكبير وأنا متعب؟…» (البخاري 5678) | Allah has made a cure for every disease, as in the hadith on the card |
+| U09.L05 | «لماذا لا أشرب مثلهم؟…» (مسلم 2664) | I'm keen on what benefits me, seek Allah's help and don't give up, as in the hadith on the card |
