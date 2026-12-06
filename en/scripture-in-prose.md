@@ -22,3 +22,4 @@
 | U04.L03 | «لماذا أبقى؟…» | when the Prophet ﷺ sneezed, he covered his mouth with his hand or his garment and lowered his voice |
 | U05.L01 | «لماذا لا أنزع القشرة؟…» (إشارة إلى آية) | Allah the Exalted has called us to look within ourselves |
 | U05.L01 | «لماذا لا أخترع رقماً؟…» | The Prophet ﷺ counted someone who passes on everything they hear without checking as falling into lying |
+| U05.L02 | «لماذا لا أتركه؟…» | The Prophet ﷺ taught us that the body has a right over its owner |
