@@ -272,7 +272,7 @@
  "اذكر ثلاث قواعد للمضاد الحيوي وسبب كل واحدة.": "Name three rules for antibiotics and the reason for each one.",
  "أغلق القضية في أربع جمل: أين بدأ تحويل الخبز، أين اكتمل، أين عبر، وأين أُطلقت طاقته.": "Close the case in four sentences: where turning the bread started, where it was completed, where it crossed, and where its energy was released.",
  "معظم ميكروبات أمعائك:": "Most of your gut microbes:",
- "من أين جاء أوائل سكان أمعائك؟ ولماذا لا يحاربهم دفاعك؟": "Where did the first residents of your gut come from? And why doesn't your immune system act against them?",
+ "من أين جاء أوائل سكان أمعائك؟ ولماذا لا يحاربهم دفاعك؟": "Where did the first residents of your gut come from? And why doesn't your body's defence fight them?",
  "أي وجبة تطعم سكان أمعائك أكثر؟": "Which meal feeds your gut's residents more?",
  "رتّب: ما يحدث للنشا.": "Put in order: what happens to starch.",
  "اكتب الجملة التي تجمع الوحدتين الخامسة والسادسة.": "Write the sentence that brings units five and six together.",
@@ -589,7 +589,7 @@
  "خالتك تقول: «هذه الخلطة طبيعية، أعطوها للأطفال». ماذا تقول بلطف؟": "Your aunt says: “This mixture is natural, give it to the children.” What do you say, kindly?",
  "اكتب رداً مهذباً على قريب أرسل رسالة صحية بلا دليل في مجموعة العائلة.": "Write a polite reply to a relative who posted a health message with no evidence in the family group.",
  "صف مقارنة عادلة تعرف بها هل شراب الزنجبيل يقصّر الزكام.": "Describe a fair comparison that would tell you whether ginger tea makes a cold shorter.",
- "إعلان يقول: «جهاز صغير على الرسغ يُذيب الدهون بلا رياضة، جرّبه مليون شخص». طبّق عليه الأسئلة الأربعة.": "An advert says: “A small device on your wrist makes you fit without any exercise; a million people have tried it.” Apply the four questions to it.",
+ "إعلان يقول: «جهاز صغير على الرسغ يُذيب الدهون بلا رياضة، جرّبه مليون شخص». طبّق عليه الأسئلة الأربعة.": "An advert says: “A small device on your wrist burns fat without any exercise; a million people have tried it.” Apply the four questions to it.",
  "اختر شيئاً واحداً تعلمته في هذا المنهاج، واكتب كيف تعلّمه أخاك الصغير بدقة، ومن أين تعرف أنه صحيح.": "Choose one thing you learned in this curriculum, and write how you'd teach it to your little brother or sister accurately, and how you know it's true.",
  "<div class=\"scene\"><div class=\"row\" style=\"justify-content:center\">{{0}}</div><h2>من أين أبدأ؟</h2>\n      <p>{{1}}</p>\n      <p>{{2}}</p>\n      <p class=\"note\">{{3}}</p></div>": "<div class=\"scene\"><div class=\"row\" style=\"justify-content:center\">{{0}}</div><h2>Where do I start?</h2>\n      <p>{{1}}</p>\n      <p>{{2}}</p>\n      <p class=\"note\">{{3}}</p></div>",
  "نقترح أن {تبدأ|تبدئي} من وحدة «{{0}}».": "We suggest you start with the “{{0}}” unit."
