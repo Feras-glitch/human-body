@@ -11,3 +11,6 @@ body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
 .card [data-say="en"]{order:-1;font-weight:700}
 [data-say="en"]::first-letter{text-transform:uppercase}
 .card [data-say="ar"]{direction:rtl;font-family:var(--display)}
+/* حواشي ترجمة رواد: لولي الأمر والمعلم، مطوية (قرار صاحب المشروع 2026-12-08) */
+.en-fn{margin-top:6px}
+.en-fn summary{cursor:pointer;font-size:.85rem;color:var(--muted,#555)}

@@ -75,7 +75,7 @@ const SURA = (k) => { const v = QV[k]; return v ? `[Sūrat ${SURAH[v.surah_no] |
 const HL = (t, h) => h && t.includes(h) ? t.replace(h, `**${h}**`) : t;
 const AYA = (it) => { const v = QV[it.quran_key]; const t = HL(it.text, it.highlight); const hz = /^۞\s*/.test(t) ? '۞ ' : ''; const body = t.replace(/^۞\s*/, ''); if (!v) return `${hz}﴿${body}﴾`; return `<span class="q" data-key="${it.quran_key}"${it.hl_words ? ` data-hl="${it.hl_words.join('-')}"` : ''}>${hz}﴿${body}﴾</span>`; };
 const QSRC = `${QE._source.name}, ${QE._source.version} (QuranEnc.com)`;
-const verseEN = (k) => { const v = QE[k]; return v && v.approved ? `\n\n> *Translation of the meanings (${QSRC}):* ${v.shown ?? v.en}${v.show_footnotes && v.footnotes ? ` *${v.footnotes}*` : ''}` : `\n\n> *[English translation of the meaning awaiting the project owner's approval]*`; };
+const verseEN = (k) => { const v = QE[k]; return v && v.approved ? `\n\n> *Translation of the meanings (${QSRC}):* ${v.shown ?? v.en}${v.footnotes ? ` *(Translator's notes: ${v.footnotes})*` : ''}` : `\n\n> *[English translation of the meaning awaiting the project owner's approval]*`; };
 const hadithEN = (k) => { const v = HE[k]; return v && v.status === 'approved' ? `\n\n> *In English:* ${v.en}${v.source ? ` *(${v.source})*` : ''}` : `\n\n> *[English translation awaiting the project owner's approval]*`; };
 const HK = (k) => { const h = HD[k]; if (!h || k === '_meta') throw new Error('حديث غير موجود في السجل: ' + k); return h; };
 const gradeEN = (h) => [tr(h.grade), h.grader ? tr(h.grader) : ''].filter(Boolean).join(', ');

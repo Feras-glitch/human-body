@@ -83,15 +83,16 @@ for (const f of readdirSync(SRC)) {
 }
 for (const f of readdirSync('en/www')) cpSync('en/www/' + f, join(OUT, f), { recursive: true });
 
-/* 1ب) النصوص الشرعية بالإنجليزية: ما أقرّه صاحب المشروع وحده (approved: true) */
+/* 1ب) النصوص الشرعية بالإنجليزية: ما أقرّه صاحب المشروع وحده (approved: true). حواشي رواد لولي الأمر والمعلم
+   (قراره 2026-12-08): مطوية تحت «Notes for parents and teachers»، والنص يُعرض كما هو */
 { const Q = JSON.parse(readFileSync('en/quran-rwwad.json', 'utf8')), H = existsSync('en/hadith-en.json') ? JSON.parse(readFileSync('en/hadith-en.json', 'utf8')) : {};
-  const q = {}, h = {}; for (const [k, v] of Object.entries(Q)) if (!k.startsWith('_') && v.approved) q[k] = { en: v.shown ?? v.en, fn: v.show_footnotes ? v.footnotes : '' };
+  const q = {}, h = {}; for (const [k, v] of Object.entries(Q)) if (!k.startsWith('_') && v.approved) q[k] = { en: v.shown ?? v.en, fn: v.footnotes || '' };
   for (const [k, v] of Object.entries(H)) if (!k.startsWith('_') && v.status === 'approved') h[k] = { en: v.en, src: v.source || '' };
   const src = Q._source;
   writeFileSync(join(OUT, 'faith-en.js'), `/* مولَّد: tools/build-en.mjs — ترجمة معاني الآيات: ${src.name} (${src.version})، ${src.site} */
 const FAITH_EN = ${JSON.stringify({ q, h, qsrc: `${src.name}, ${src.version} (QuranEnc.com)` })};
 const enEsc = s => String(s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const enVerse = k => { const t = FAITH_EN.q[k]; return t ? \`<div class="en-mean" lang="en">\${enEsc(t.en)}\${t.fn ? '<small>'+enEsc(t.fn)+'</small>' : ''}<small>Translation of the meanings: \${enEsc(FAITH_EN.qsrc)}</small></div>\` : ''; };
+const enVerse = k => { const t = FAITH_EN.q[k]; return t ? \`<div class="en-mean" lang="en">\${enEsc(t.en)}\${t.fn ? '<details class="en-fn"><summary>Notes for parents and teachers</summary><small>'+enEsc(t.fn)+'</small></details>' : ''}<small>Translation of the meanings: \${enEsc(FAITH_EN.qsrc)}</small></div>\` : ''; };
 const enHadith = k => { const t = FAITH_EN.h[k]; return t ? \`<div class="en-mean" lang="en">\${enEsc(t.en)}\${t.src ? '<small>'+enEsc(t.src)+'</small>' : ''}</div>\` : ''; };
 const enHadithText = k => (FAITH_EN.h[k] || {}).en || '';
 /* صيغ إضافية لكل مصطلح إنجليزي يُعرف بها أول ذكره (en/terms-match.json) */
