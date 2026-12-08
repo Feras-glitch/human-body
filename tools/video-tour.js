@@ -83,24 +83,24 @@ const OVERLAY = ({ rtl }) => {
   if (num === '1') {
     await goto('index.html');
     await card(APP, T('كيف نبدأ؟', 'Getting started'), T('دليل مصوّر لولي الأمر والمعلم: من أول تشغيل حتى أول درس.', 'A step-by-step guide for parents and teachers: from the first launch to the first lesson.'), T(4.2, 4.5));
-    await step(T('أنشئوا حساباً لكل طفل.', 'The first time: create an account for each child.'),
-      { hl: '#newAccount', sub: T('يعمل التطبيق بلا إنترنت، ويُحفظ التقدّم على هذا الجهاز.', 'The app works offline, and everything is saved on this device only.'), hold: T(6.5, 4.5) });
+    await step(T('أنشئوا حساباً لكل طفل.', 'Create an account for each child.'),
+      { hl: '#newAccount', sub: T('يعمل التطبيق بلا إنترنت، ويُحفظ التقدّم على هذا الجهاز.', 'The app works offline, and progress is saved on this device.'), hold: T(6.5, 6.5) });
     await page.click('#newAccount'); await page.waitForTimeout(500);
-    await step(T('لنجرّب مع نور. نكتب اسمها هنا.', 'Lammah welcomes your child and asks for their name.'), { hl: '#nm', hold: T(3.8, 4.5) });
+    await step(T('لنجرّب مع نور. نكتب اسمها هنا.', 'Let’s try it with Noor. We type her name here.'), { hl: '#nm', hold: T(3.8, 4.2) });
     await page.fill('#nm', NAME); await page.click('[data-g="f"]'); await page.waitForTimeout(300);
-    await step(T('نختار «بنت»، فتظهر لنور بطلةٌ ترافقها في الصور.', 'Choose “Boy” or “Girl”: the pictures show a boy or a girl hero to match.'), { hl: '.pick', hold: T(4.6, 4.5) });
-    await step(T('ثم نضغط «هيّا نبدأ».', 'Then tap “Let’s start!”.'), { hl: '#go', hold: T(3.5, 3) });
+    await step(T('نختار «بنت»، فتظهر لنور بطلةٌ ترافقها في الصور.', 'We choose “Girl”, so a girl hero joins Noor in the pictures.'), { hl: '.pick', hold: T(4.6, 5) });
+    await step(T('ثم نضغط «هيّا نبدأ».', 'Then we tap “Let’s start!”.'), { hl: '#go', hold: T(3.5, 3.3) });
     await page.click('#go'); await page.waitForTimeout(1300); await prep(); await top();
-    await step(T(`هذه صفحة ${NAME}. الزرّ الأحمر يأخذها إلى درسها التالي.`, `This is ${NAME}’s page. The red button always takes her to her next lesson.`), { hl: '#resume', scroll: false, pad: 6, hold: T(5.1, 4.5) });
-    await step(T('وإن احتارت، تضغط الزرّ الأصفر «من أين أبدأ؟».', '“Where do I start?”: a few short questions that suggest a starting point. Optional.'), { hl: '#special a', scroll: false, hold: T(4.2, 4.5) });
+    await step(T(`هذه صفحة ${NAME}. الزرّ الأحمر يأخذها إلى درسها التالي.`, `This is ${NAME}’s page. The red button takes her to her next lesson.`), { hl: '#resume', scroll: false, pad: 6, hold: T(5.1, 5.2) });
+    await step(T('وإن احتارت، تضغط الزرّ الأصفر «من أين أبدأ؟».', 'If she isn’t sure, she taps the yellow button: “Where do I start?”'), { hl: '#special a', scroll: false, hold: T(4.2, 5.2) });
     await page.click('#special a'); await page.waitForTimeout(1200); await prep();
-    await step(T('أسئلة قصيرة ليست اختباراً، تقترح لها من أين تبدأ. والدروس كلها مفتوحة أمامها.', 'It isn’t a graded test, and every lesson stays open: the suggestion never locks anything.'), { hold: T(6.9, 5) });
+    await step(T('أسئلة قصيرة ليست اختباراً، تقترح لها من أين تبدأ. والدروس كلها مفتوحة أمامها.', 'A few short questions, not a test, suggest where to begin. Every lesson stays open to her.'), { hold: T(6.9, 6.6) });
     await page.goBack(); await page.waitForTimeout(1200); await prep(); await top();
-    await step(T('هذه إحدى عشرة وحدة. تضغط نور على وحدة لترى دروسها.', 'The eleven units, in journey order. Tap a unit to open its lessons; the circle shows how much is done.'), { hl: '#units > *:first-child', hold: T(5.1, 5.5), scroll: false });
-    await step(T('وإذا خطر لها سؤال لم يُجب عنه الدرس، تكتبه هنا لتعود إليه.', '“My saved questions”: a question the lesson didn’t answer? Write it here and come back to it.'), { hl: '#q', hold: T(6, 5) });
-    await step(T('وتتابعون تقدّمها من «لوليّ الأمر والمعلّم» أسفل الصفحة.', 'And for you: “For parents and teachers” at the bottom of the page, to follow your child’s progress (video 3).'),
-      { hl: T('a:has-text("لولي الأمر والمعلم")', 'a:has-text("For parents and teachers")'), hold: T(4.6, 5) });
-    await card(APP, T('جاهزون!', 'All set!'), T('في الفيديو التالي نرى كيف يسير الدرس.', 'Next: how does a lesson work? (video 2)'), T(4.6, 3.5));
+    await step(T('هذه إحدى عشرة وحدة. تضغط نور على وحدة لترى دروسها.', 'Here are the eleven units. Noor taps a unit to see its lessons.'), { hl: '#units > *:first-child', hold: T(5.1, 5.2), scroll: false });
+    await step(T('وإذا خطر لها سؤال لم يُجب عنه الدرس، تكتبه هنا لتعود إليه.', 'If a question comes up that the lesson didn’t answer, she writes it here to come back to.'), { hl: '#q', hold: T(6, 6.9) });
+    await step(T('وتتابعون تقدّمها من «لوليّ الأمر والمعلّم» أسفل الصفحة.', 'You can follow her progress from “For parents and teachers” at the bottom of the page.'),
+      { hl: T('a:has-text("لولي الأمر والمعلم")', 'a:has-text("For parents and teachers")'), hold: T(4.6, 6) });
+    await card(APP, T('جاهزون!', 'All set!'), T('في الفيديو التالي نرى كيف يسير الدرس.', 'In the next video, we’ll see how a lesson works.'), T(4.6, 4.6));
   }
 
   await browser.close(); server.close();
