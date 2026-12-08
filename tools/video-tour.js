@@ -13,6 +13,9 @@ const OUT = path.join(ROOT, 'dist/videos'); const TMP = path.join(OUT, `frames-$
 fs.rmSync(TMP, { recursive: true, force: true }); fs.mkdirSync(TMP, { recursive: true });
 
 const T = (ar, en) => (lang === 'en' ? en : ar);
+/* العربية: نص التعليق المشكول في tools/video-narration-ar.json هو المصدر؛ الكتابة على الشاشة هو نفسه بلا تشكيل */
+const NARR = lang === 'en' ? null : (JSON.parse(fs.readFileSync(path.join(__dirname, 'video-narration-ar.json'), 'utf8'))[num] || null);
+const plain = (t) => t.replace(/[\u064B-\u0652\u0670]/g, '').replace('«ألف»', '«أ»').replace('«باء»', '«ب»');
 const RTL = lang !== 'en';
 
 /* خادم محلي صغير للتطبيق المبني */
@@ -54,8 +57,10 @@ const OVERLAY = ({ rtl }) => {
   /* خطوة: إطار حول العنصر (إن وُجد) وشرح في الأسفل، ثم لقطة تُعرض «hold» ثانية */
   let stepNo = 0; const TOTAL = { 1: 4 }[num] || 4;
   /* مدة اللقطة إن لم تُعطَ: على طول جملة التعليق (العربية أبطأ قليلاً)، ووقفة قصيرة */
-  const auto = (...t) => { const w = t.filter(Boolean).join(' ').split(/\s+/).length; return Math.max(3.3, Math.round((w / (lang === 'en' ? 2.5 : 2.1) + 1.1) * 10) / 10); };
+  const auto = (...t) => { const w = t.filter(Boolean).join(' ').split(/\s+/).length; return Math.max(3.3, Math.round((w / (lang === 'en' ? 2.5 : 2.0) + 1.1) * 10) / 10); };
   async function step(cap, { hl, sub, hold, scroll = true, pad = 8 } = {}) {
+    let say = [cap, sub].filter(Boolean).join(' ');
+    if (NARR && NARR[stepNo]) { say = NARR[stepNo]; cap = plain(say); sub = undefined; hold = Math.max(hold || 0, auto(cap)); }
     if (hold === undefined) hold = auto(cap, sub);
     await clear(); if (!(await page.$('#vt-style'))) await prep();
     if (hl) {
@@ -69,15 +74,17 @@ const OVERLAY = ({ rtl }) => {
       const t = document.createElement('div'); t.id = 'vt-step'; t.textContent = tag; document.body.appendChild(t);
     }, { cap, sub, tag: T(`الفيديو ${num} من ${TOTAL}`, `Video ${num} of ${TOTAL}`) });
     await page.waitForTimeout(150);
-    const f = path.join(TMP, `${String(++stepNo).padStart(2, '0')}.png`); await page.screenshot({ path: f }); frames.push([f, hold, [cap, sub].filter(Boolean).join(' ')]);
+    const f = path.join(TMP, `${String(++stepNo).padStart(2, '0')}.png`); await page.screenshot({ path: f }); frames.push([f, hold, say]);
     await clear();
   }
   async function card(h1, h2, p, hold) {
+    let say = [h2, p].filter(Boolean).join('. ').replace(/([؟?!])\. /, '$1 ');
+    if (NARR && NARR[stepNo]) { say = NARR[stepNo]; hold = Math.max(hold || 0, auto(plain(say))); }
     if (hold === undefined) hold = auto(h2, p);
     await clear(); if (!(await page.$('#vt-style'))) await prep();
     await page.evaluate(({ h1, h2, p }) => { const d = document.createElement('div'); d.id = 'vt-card'; d.innerHTML = `<img src="img/lammah-1.webp" alt=""><h1></h1><h2></h2><p></p>`; d.querySelector('h1').textContent = h1; d.querySelector('h2').textContent = h2; d.querySelector('p').textContent = p; document.body.appendChild(d); }, { h1, h2, p });
     await page.waitForTimeout(400);
-    const f = path.join(TMP, `${String(++stepNo).padStart(2, '0')}.png`); await page.screenshot({ path: f }); frames.push([f, hold, [h2, p].filter(Boolean).join(lang === 'en' ? '. ' : '. ').replace(/([؟?!])\. /, '$1 ')]);
+    const f = path.join(TMP, `${String(++stepNo).padStart(2, '0')}.png`); await page.screenshot({ path: f }); frames.push([f, hold, say]);
     await clear();
   }
 
