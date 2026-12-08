@@ -409,11 +409,8 @@
  "اسألها": "Ask her",
  "اسأله": "Ask him",
  "<div class=\"box\"><small class=\"note\">{{0}}</small><p style=\"margin:4px 0;font-size:1.05rem\"><b>{{1}}</b></p><details><summary class=\"note\">ما ننتظر أن نسمعه</summary><p style=\"margin:6px 0 0\">{{2}}</p></details></div>": "<div class=\"box\"><small class=\"note\">{{0}}</small><p style=\"margin:4px 0;font-size:1.05rem\"><b>{{1}}</b></p><details><summary class=\"note\">What we hope to hear</summary><p style=\"margin:6px 0 0\">{{2}}</p></details></div>",
- "دعها تشرح": "let her explain",
- "دعه يشرح": "let him explain",
  "كيف عرفتِ؟": "How did you know?",
  "كيف عرفت؟": "How did you know?",
- "<div class=\"sec\" id=\"dinner\"><h2>{{0}} على العشاء</h2>{{1}}<p class=\"note\">لا تصحّح فوراً: {{2}} بكلماته، ثم {{3}}: {{4}}</p></div>": "<div class=\"sec\" id=\"dinner\"><h2>{{0}} at dinner</h2>{{1}}<p class=\"note\">Don't correct straight away: {{2}} in their own words, then {{3}}: {{4}}</p></div>",
  "معها": "with her",
  "معه": "with him",
  "لا اختبار دون 60% ولا عودة ذاكرة ضعيفة.": "No test below 60% and no weak memory check.",
@@ -957,5 +954,8 @@
  "<div class=\"scene\"><div class=\"cert\"><img src=\"img/s19-badge.webp\" alt=\"\" style=\"width:120px\"><h2>شهادة إهداء</h2><div class=\"nm\">{اسم}</div><p>أتمّ{|ت} وحدة «{{0}}» و{أهدى|أهدت} فكرة <b>«{{1}}»</b> إلى <b data-raw>{{2}}</b>.</p><p style=\"font-family:var(--display);color:var(--teal-d)\">علمٌ يُنتفع به</p>\n   <p class=\"{{3}}\" style=\"font-weight:600\">{{4}}</p></div>\n   {{5}}\n   <div class=\"row\" style=\"justify-content:center;margin-top:12px\"><button class=\"opt\" style=\"width:auto;background:var(--teal);color:#fff\" onclick=\"location.href='index.html'\">🏠 إلى خريطتي</button></div></div>": "<div class=\"scene\"><div class=\"cert\"><img src=\"img/s19-badge.webp\" alt=\"\" style=\"width:120px\"><h2>Gift certificate</h2><div class=\"nm\">{اسم}</div><p>completed the unit “{{0}}” and gave the idea <b>“{{1}}”</b> to <b data-raw>{{2}}</b>.</p><p style=\"font-family:var(--display);color:var(--teal-d)\">Knowledge that benefits</p>\n   <p class=\"{{3}}\" style=\"font-weight:600\">{{4}}</p></div>\n   {{5}}\n   <div class=\"row\" style=\"justify-content:center;margin-top:12px\"><button class=\"opt\" style=\"width:auto;background:var(--teal);color:#fff\" onclick=\"location.href='index.html'\">🏠 To my map</button></div></div>",
  "<div class=\"lock\" style=\"background:#E6F7F4\">✔ {{0}}: اكتملت العودات الثلاث ({{1}})</div>": "<div class=\"lock\" style=\"background:#E6F7F4\">✔ {{0}}: all three check-ins done ({{1}})</div>",
  "<div class=\"lock\">🧠 {{0}} — <a href=\"{{1}}.html#recall\">{ابدأ|ابدئي} العودة {{2}}</a></div>": "<div class=\"lock\">🧠 {{0}} — <a href=\"{{1}}.html#recall\">start check-in {{2}}</a></div>",
- "<div class=\"scene\"><div class=\"row\" style=\"justify-content:center\">{{0}}</div><h2>🧠 عودة الذاكرة</h2>{{1}}{{2}}</div>": "<div class=\"scene\"><div class=\"row\" style=\"justify-content:center\">{{0}}</div><h2>🧠 Memory check</h2>{{1}}{{2}}</div>"
+ "<div class=\"scene\"><div class=\"row\" style=\"justify-content:center\">{{0}}</div><h2>🧠 عودة الذاكرة</h2>{{1}}{{2}}</div>": "<div class=\"scene\"><div class=\"row\" style=\"justify-content:center\">{{0}}</div><h2>🧠 Memory check</h2>{{1}}{{2}}</div>",
+ "<div class=\"sec\" id=\"dinner\"><h2>{{0}} على العشاء</h2>{{1}}<p class=\"note\">لا تصحّح فوراً: {{2}}، ثم {{3}}: {{4}}</p></div>": "<div class=\"sec\" id=\"dinner\"><h2>{{0}} at dinner</h2>{{1}}<p class=\"note\">Don't correct straight away: {{2}}, then {{3}}: {{4}}</p></div>",
+ "دعها تشرح بكلماتها": "let her explain in her own words",
+ "دعه يشرح بكلماته": "let him explain in his own words"
 }
