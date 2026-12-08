@@ -82,6 +82,15 @@ D8_JAR=$DL/lib/jadx-1.5.1-all.jar SIGNER_JAR=$DL/uber-apk-signer-1.3.0.jar packa
 - **ويندوز:** يحتاج صوتاً عربياً: الإعدادات ← الوقت واللغة ← الكلام ← إضافة أصوات ← العربية.
 - **أندرويد:** يحتاج صوتاً عربياً **مثبّتاً على الجهاز** في محرك النطق (Google): الإعدادات ← إمكانية الوصول ← تحويل النص إلى كلام ← تثبيت بيانات الصوت العربية. الصوت الذي يعمل عبر الشبكة لا يُستعمل.
 
+## النسخة الإنجليزية «Journey Inside My Body» (تطبيق مستقل ثالث)
+بالأدوات والمفتاح ونوع البناء أنفسها: `packaging/build-en-windows.sh` و`packaging/build-en-android.sh`، فيخرج
+`dist/HumanBody-English-Windows-*` و`dist/HumanBody-English-Android-*.apk`. أصولها `dist/en-www` (`node tools/build-en.mjs --strict`:
+يتوقف إن بقي نص بلا ترجمة)، وأيقونتها الزرقاء بشارة الكرة الأرضية في `packaging/en/icon` (`make-icon.py`).
+هويتها منفصلة فتُثبَّت بجانب العربية ولا تمسّ تقدّمها: أندرويد `com.feras.humanbody.en`؛ ويندوز `HumanBodyEN.exe`
+و`%APPDATA%\HumanBodyCurriculumEN` ومجلد التثبيت `HumanBodyEN` (الغلاف والمُثبِّت من `tools/en-desktop.mjs`، ورسائل أندرويد من
+`tools/en-android-src.py`). بصمة محتواها تبدأ بـ`en-`، فلا تُثبَّت فيها حزمة تحديث للعربية ولا العكس. النطق بصوت إنجليزي على الجهاز،
+والآيات لا تُقرأ آلياً. كتبها: `npm run books:en` ← `build/en/pdf`.
+
 ## استوديو جسم الإنسان (للفريق)
 `bash packaging/build-studio-android.sh` يبني `dist/HumanBody-Studio-<الإصدار>.apk`: تطبيق مستقل (`com.feras.humanbody.studio`) بالأدوات والمفتاح نفسيهما، أصوله `studio/` وخطوط التطبيق. لا يُوزَّع للأطفال. انظر `docs/24-استوديو-جسم-الإنسان.md`.
 

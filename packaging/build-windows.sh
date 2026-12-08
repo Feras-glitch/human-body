@@ -36,26 +36,37 @@ if [ -z "$EPIN" ]; then
   echo "⚠ $MSG" >&2
 fi
 echo "Electron $EV ($ESUM)"
+# النسخة الإنجليزية (HB_EDITION=en، يستدعيها build-en-windows.sh): تطبيق مستقل ثالث بهوية أخرى كلها —
+# HumanBodyEN.exe، وأيقونة packaging/en/icon، وأصول dist/en-www، وغلاف ومُثبِّت إنجليزيان (tools/en-desktop.mjs).
+if [ "${HB_EDITION:-ar}" = en ]; then
+  EXE=HumanBodyEN; ICONDIR="$ROOT/packaging/en/icon"; PREFIX=HumanBody-English-Windows
+  DESK="$ROOT/dist/en-desktop"; rm -rf "$DESK"; ( cd "$ROOT" && node tools/en-desktop.mjs "$DESK" )
+  cp "$ROOT/packaging/desktop/preload.js" "$DESK/"
+  ( cd "$ROOT" && node tools/build-en.mjs --strict > /dev/null ); WWWSRC="$ROOT/dist/en-www"; BI_LANG=en
+else
+  EXE=HumanBody; ICONDIR="$ROOT/packaging/icon"; PREFIX=HumanBody-Windows
+  DESK="$ROOT/packaging/desktop"; WWWSRC="$ROOT/app/v2"; BI_LANG=
+fi
 VERSION="$(node -p "require('$ROOT/packaging/desktop/package.json').version")"
-OUT="$ROOT/dist"; APP="$OUT/HumanBody"
+OUT="$ROOT/dist"; APP="$OUT/$EXE"
 rm -rf "$APP" && mkdir -p "$APP"
 
 # 1) Electron
 unzip -q "$ELECTRON_ZIP" -d "$APP"
-mv "$APP/electron.exe" "$APP/HumanBody.exe"
+mv "$APP/electron.exe" "$APP/$EXE.exe"
 rm -f "$APP/resources/default_app.asar"
 find "$APP/locales" -name '*.pak' ! -name 'ar.pak' ! -name 'en-US.pak' -delete
-python3 "$ROOT/packaging/desktop/set_exe_icon.py" "$APP/HumanBody.exe" "$ROOT/packaging/icon/icon-1024.png" "$PEFILE_DIR"
+python3 "$ROOT/packaging/desktop/set_exe_icon.py" "$APP/$EXE.exe" "$ICONDIR/icon-1024.png" "$PEFILE_DIR"
 
 # 2) التطبيق
 RES="$APP/resources/app"; mkdir -p "$RES/www"
-cp "$ROOT/packaging/desktop/main.js" "$ROOT/packaging/desktop/preload.js" "$ROOT/packaging/desktop/update.js" "$ROOT/packaging/update-key.pub.pem" "$ROOT/packaging/desktop/package.json" "$ROOT/packaging/icon/app.ico" "$RES/"
-( cd "$ROOT/app/v2" && tar cf - --exclude='*-template.html' . ) | ( cd "$RES/www" && tar xf - )
-( cd "$ROOT" && node tools/build-info.mjs "$RES/www" "$BUILD_KIND" )
+cp "$DESK/main.js" "$DESK/preload.js" "$DESK/update.js" "$ROOT/packaging/update-key.pub.pem" "$DESK/package.json" "$ICONDIR/app.ico" "$RES/"
+( cd "$WWWSRC" && tar cf - --exclude='*-template.html' . ) | ( cd "$RES/www" && tar xf - )
+( cd "$ROOT" && node tools/build-info.mjs "$RES/www" "$BUILD_KIND" $BI_LANG )
 
 # 3) قائمة ما يثبّته المُثبِّت (ن-19): التحديث والإزالة يحذفان ما فيها وحده، لا مجلد التثبيت بكامله.
 #    المُثبِّت يقرأها بترميز ANSI، فأسماء الملفات لاتينية فقط.
-LIST="$OUT/HumanBody.files"
+LIST="$OUT/$EXE.files"
 if ( cd "$APP" && find . | LC_ALL=C grep -qP '[^\x00-\x7F]' ); then echo 'اسم ملف غير لاتيني في الحزمة: المُثبِّت لا يقرؤه من قائمته.' >&2; exit 1; fi
 ( cd "$APP"
   find . -type f | sed 's#^\./##' | LC_ALL=C sort | sed 's#/#\\#g; s#^#F #'
@@ -64,7 +75,7 @@ if ( cd "$APP" && find . | LC_ALL=C grep -qP '[^\x00-\x7F]' ); then echo 'اسم
 ) | sed 's/$/\r/' > "$LIST"
 
 # 4) المحمولة (zip) والمُثبِّت
-( cd "$OUT" && rm -f "HumanBody-Windows-${VERSION}${TAG}-portable.zip" && zip -qr -9 "HumanBody-Windows-${VERSION}${TAG}-portable.zip" HumanBody )
+( cd "$OUT" && rm -f "$PREFIX-${VERSION}${TAG}-portable.zip" && zip -qr -9 "$PREFIX-${VERSION}${TAG}-portable.zip" "$EXE" )
 NSISDIR="$NSIS_DIR" "$NSIS_DIR/linux/makensis" -INPUTCHARSET UTF8 -V2 -DSRC="$APP" -DVERSION="$VERSION" \
-  -DTAG="$TAG" -DLIST="$LIST" -DOUT="$OUT/HumanBody-Windows-${VERSION}${TAG}-Setup.exe" "$ROOT/packaging/desktop/installer.nsi"
-ls -la "$OUT"/*"${VERSION}${TAG}"*.zip "$OUT"/*"${VERSION}${TAG}"*.exe
+  -DTAG="$TAG" -DLIST="$LIST" -DOUT="$OUT/$PREFIX-${VERSION}${TAG}-Setup.exe" "$DESK/installer.nsi"
+ls -la "$OUT/$PREFIX-${VERSION}${TAG}"*

@@ -5,6 +5,7 @@
 //   release  إصدار: لا يُبنى إلا بعد اعتماد المراجعين وتطابق الكتب (packaging/build-*.sh)
 // الاستعمال: node tools/build-info.mjs [DIR] [KIND]   (يُشغَّل من جذر المستودع؛ DIR افتراضياً app/v2)
 //            node tools/build-info.mjs --check      هل بُني app/v2 من الدروس الحالية؟ (تشغّله سكربتات الحزم قبل النسخ)
+//            node tools/build-info.mjs DIR KIND en  النسخة الإنجليزية: بصمتها «en-…» فلا تُثبَّت فيها حزمة تحديث للنسخة العربية ولا العكس
 import { readFileSync, writeFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { contentHash } from './content-hash.mjs';
@@ -23,7 +24,8 @@ const dir = process.argv[2] || 'app/v2';
 const kind = process.argv[3] || 'dev';
 if (!['dev', 'draft', 'release'].includes(kind)) { console.error('نوع بناء غير معروف: ' + kind); process.exit(2); }
 const version = JSON.parse(readFileSync('packaging/desktop/package.json', 'utf8')).version;
-const info = { kind, version, content: contentHash() };
+const flavour = process.argv[4] === 'en' ? 'en-' : '';
+const info = { kind, version, content: flavour + contentHash() };
 if (kind !== 'dev') {
   try {
     const dirty = execSync('git status --porcelain', { encoding: 'utf8' }).trim() ? '+' : '';

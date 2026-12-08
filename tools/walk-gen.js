@@ -8,7 +8,7 @@ const TESTS=process.argv.includes('--tests'); if(TESTS) for(let i=0;i<ids.length
   if(process.argv.includes('--fast')){await page.clock.install();const wait=page.waitForTimeout.bind(page);page.waitForTimeout=async ms=>{await page.clock.runFor(ms);await wait(5);};}
   for (const id of ids) for (const gender of ['m','f']) {
     const errors = []; const h = e => errors.push(e.message + (process.env.STACK ? ' @ ' + String(e.stack||'').split('\n').slice(1,3).join(' ') : '')); page.on('pageerror', h);
-    const url = 'file://' + path.resolve(`app/v2/${id}.html`);
+    const url = 'file://' + path.resolve(`${process.env.WALK_DIR||'app/v2'}/${id}.html`);
     await page.goto(url); await page.evaluate((g) => { Atlas.create({name:'نور',gender:g}); }, gender); await page.evaluate(l => Atlas.storage.setItem('atlas:unlocked', JSON.stringify({ [l]: Date.now() })), id.replace(/\.T(\d{2})$/, '.L$1'));
     if(TESTS){ const lid=id.replace(/\.T(\d{2})$/,'.L$1'); await page.evaluate(l=>{ Atlas.storage.setItem('atlas:'+l+':finished','true'); Atlas.storage.setItem('atlas:'+l+':finishedAt',JSON.stringify(Date.now()-4*864e5)); },lid); }
     await page.goto(url);await page.evaluate(()=>window.Atlas?.ready);await page.evaluate(l=>{level=l;store.set('level',l);},selectedLevel);
@@ -16,6 +16,8 @@ const TESTS=process.argv.includes('--tests'); if(TESTS) for(let i=0;i<ids.length
     for (let i = 0; i < 80; i++) {
       const sid = await page.evaluate(() => SCENES[idx].id); seen.push(sid);
       const html = await page.innerHTML('#main'); if (/\{[^{}]*\|[^{}]*\}|\{اسم\}/.test(html)) errors.push('leak@' + sid); if (/undefined|\[object/.test(html)) errors.push('undefined@' + sid);
+      /* النسخة الإنجليزية (AR_LEAK=1): نص عربي ظاهر خارج ما يبقى عربياً عمداً (الآية، والحديث، والمصطلح العربي، وزر النطق العربي) */
+      if (process.env.AR_LEAK) { const leak = await page.evaluate(() => { const keep = '.quran,.quran-plain,.verse .txt,.verse .lead,.hadith,.term-ar,[data-say="ar"],[lang="ar"],[data-raw],textarea'; const w = document.createTreeWalker(document.querySelector('#main'), NodeFilter.SHOW_TEXT); const out = []; let n; while ((n = w.nextNode())) { if (!/[\u0600-\u06FF]/.test(n.textContent) || n.parentElement.closest(keep)) continue; out.push(n.textContent.trim().slice(0, 50)); } return out; }); if (leak.length) errors.push('ar@' + sid + ': ' + leak.slice(0, 2).join(' | ')); }
       for (let t = 0; t < 12; t++) {
         if (!(await page.evaluate(() => document.querySelector('#nextBtn').disabled))) break;
         const lvl = await page.$('.lvl button'); if (lvl) { await lvl.click(); continue; }
