@@ -1,0 +1,45 @@
+# النسخة الإنجليزية تطبيقَ ويب لآيفون وآيباد على GitHub Pages (قرار صاحب المشروع 10 ديسمبر 2026):
+# https://feras-glitch.github.io/human-body/en/ ← Safari ← «مشاركة» ← «إضافة إلى الشاشة الرئيسية»، فيعمل بلا إنترنت.
+# يُبنى من main كما هو (app/v2 ← dist/en-www ← dist/en-pwa). يحتاج مرة واحدة: Settings ← Pages ← Source: GitHub Actions.
+name: Pages (English web app)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node tools/build-info.mjs --check
+      - run: node tools/build-en.mjs --strict
+      - run: node tools/build-en-pwa.mjs
+      - name: Site
+        run: |
+          mkdir -p _site && cp -r dist/en-pwa _site/en
+          printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=en/"><title>Journey Inside My Body</title><a href="en/">Journey Inside My Body</a>\n' > _site/index.html
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}en/
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
