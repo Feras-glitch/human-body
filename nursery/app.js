@@ -158,7 +158,13 @@ const Sfx = {
 function figure(kind, opts = {}) {
   const wrap = h('div', { class: `fig fig-${kind}` });
   let svg, spots;
-  if (kind === 'face') {
+  const fimg = kind === 'face' && FACE_IMG[GENDER()];
+  if (fimg && fimg.ready) {
+    svg = svgEl('svg', { viewBox: `0 0 ${fimg.w} ${fimg.h}`, class: 'face-svg face-img' });
+    const img = svgEl('image', { href: fimg.src, width: fimg.w, height: fimg.h });
+    img.setAttributeNS('http://www.w3.org/1999/xlink', 'href', fimg.src);
+    svg.append(img); wrap.append(svg); spots = fimg.spots;
+  } else if (kind === 'face') {
     wrap.innerHTML = ART.face(GENDER());
     svg = wrap.firstElementChild; spots = FACE_SPOTS;
   } else {
@@ -169,7 +175,7 @@ function figure(kind, opts = {}) {
     svg.append(img); wrap.append(svg); spots = b.spots;
   }
   const layer = svgEl('g', { class: 'spots' }); svg.append(layer);
-  const sw = kind === 'face' ? 6 : 12;
+  const sw = kind === 'face' ? (fimg && fimg.ready ? 14 : 6) : 12;
   const api = {
     el: wrap, svg, spots,
     clear() { layer.innerHTML = ''; },
@@ -272,7 +278,8 @@ function viewWho() {
 /* ================= الرئيسية ================= */
 function viewHome() {
   if (!S.gender) return viewWho();
-  const face = h('div', { class: 'home-face', html: ART.face(GENDER()) });
+  const fi = FACE_IMG[GENDER()];
+  const face = fi && fi.ready ? h('div', { class: 'home-face' }, h('img', { src: fi.src, alt: '', draggable: 'false' })) : h('div', { class: 'home-face', html: ART.face(GENDER()) });
   const grid = h('div', { class: 'units' });
   UNITS.forEach((u, i) => {
     const n = (S.units[u.id] || {}).done || 0;
@@ -307,7 +314,7 @@ function runUnit(u) {
     const step = steps[i];
     const dots = h('div', { class: 'dots' }, steps.map((_, j) => h('i', { class: j < i ? 'on' : j === i ? 'now' : '' })));
     const stage = h('section', { class: 'stage' });
-    screen(`unit t-${step.t}`, h('nav', { class: 'top', style: `--c:${u.color}` }, btn('🏠', viewHome, 'round home', { 'aria-label': 'الرئيسية' }), dots, h('span', { class: 'u-badge' }, u.icon)), stage);
+    screen(`unit t-${step.t}`, h('nav', { class: 'top', style: `--c:${u.color}` }, btn('🏠', viewHome, 'round home-btn', { 'aria-label': 'الرئيسية' }), dots, h('span', { class: 'u-badge' }, u.icon)), stage);
     STEPS[step.t](stage, step, () => { i++; if (i < steps.length) show(); }, u);
   };
   show();
@@ -437,8 +444,10 @@ const STEPS = {
   build(stage, _s, next) {
     const g = GENDER();
     const svg = svgEl('svg', { viewBox: '0 0 400 600', class: 'build-svg' });
-    svg.innerHTML = `<g class="base">${ART.blankFace(g)}</g><rect x="10" y="455" width="380" height="135" rx="28" class="tray"/>`;
-    const pieces = ART.pieces(g);
+    const fi = FACE_IMG[g];
+    const useImg = fi && fi.ready;
+    svg.innerHTML = `<g class="base">${useImg ? ART.blankFaceImg(fi) : ART.blankFace(g)}</g><rect x="10" y="455" width="380" height="135" rx="28" class="tray"/>`;
+    const pieces = useImg ? ART.piecesImg(fi) : ART.pieces(g);
     const trayX = [345, 270, 200, 130, 55];
     let placed = 0;
     pieces.forEach((p, i) => {
@@ -624,7 +633,7 @@ function viewParent(tab = 'progress') {
   const tabs = [['progress', 'التقدّم', 'Progress'], ['words', 'الكلمات', 'Words'], ['studio', 'التسجيل', 'Recording'], ['guide', 'الدليل', 'Guide'], ['settings', 'الإعدادات', 'Settings']];
   const body = h('div', { class: 'p-body' });
   const s = screen('parent',
-    h('header', { class: 'p-head' }, btn('🏠', () => { Studio.close(); viewHome(); }, 'round home', { 'aria-label': 'رجوع' }),
+    h('header', { class: 'p-head' }, btn('🏠', () => { Studio.close(); viewHome(); }, 'round home-btn', { 'aria-label': 'رجوع' }),
       h('h1', {}, 'ولي الأمر ', h('small', {}, 'Parents')),
       h('nav', { class: 'p-tabs' }, tabs.map(([id, ar, en]) => btn([ar, h('small', {}, en)], () => { Studio.close(); viewParent(id); }, id === tab ? 'on' : '')))),
     body);

@@ -23,6 +23,14 @@ const BODY = { /* مواضع الأجزاء على صورة الولد/البن�
 };
 BODY.girl.spots = BODY.boy.spots;
 
+/* صور الوجه المولّدة لنشاط «أين الأنف؟» و«ركّب الوجه» (1024×1024).
+   ما دام ready=false يُستعمل الوجه المرسوم بالكود في art.js. عند وصول الصور:
+   تُضبط spots لكل صورة، وblankFit = [dx, dy, scale] يطابق الوجه بلا ملامح على الوجه الكامل. */
+const FACE_IMG = {
+  boy: { ready: false, src: 'img/n-face-b.webp', blank: 'img/n-face-blank-b.webp', w: 1024, h: 1024, blankFit: [0, 0, 1], spots: {} },
+  girl: { ready: false, src: 'img/n-face-g.webp', blank: 'img/n-face-blank-g.webp', w: 1024, h: 1024, blankFit: [0, 0, 1], spots: {} },
+};
+
 /* الكلمات. pic: أين تُرسم — face (الوجه المرسوم) أو body (صورة الطفل) أو back أو img (صورة عضو) أو scene (صورة مشهد للولد أو البنت: img/n-<scene>-b|g.webp، والرمز التعبيري emoji احتياط إن لم تُحمَّل). obj: صورة الشيء وحده في نشاط المطابقة: img/n-obj-<obj>.webp */
 const WORDS = {
   /* ١ وجهي */
@@ -252,4 +260,4 @@ function allForeign() {
   return L;
 }
 
-if (typeof module !== 'undefined') module.exports = { BODY, WORDS, NUMBERS, COMMANDS, PHRASES, STORIES, SONGS, UNITS, allLines, allForeign };
+if (typeof module !== 'undefined') module.exports = { BODY, FACE_IMG, WORDS, NUMBERS, COMMANDS, PHRASES, STORIES, SONGS, UNITS, allLines, allForeign };

@@ -108,3 +108,13 @@ test('رسم الوجه: قطع التركيب ظاهرة في الصندوق، 
   const [[ex, ey]] = FACE_SPOTS.ear, [[nx, ny]] = FACE_SPOTS.nose, [[mx, my]] = FACE_SPOTS.mouth;
   assert.deepEqual([ex, ey, nx, ny, mx, my], [80, 228, 200, 240, 200, 298]);
 });
+
+test('لا نمط يحدّد عرض شاشة أو ارتفاعها (الرئيسية كانت تأخذ مقاس زر 🏠)', () => {
+  const css = fs.readFileSync(path.join(root, 'app.css'), 'utf8');
+  const screens = [...new Set([...appSrc.matchAll(/screen\('([a-z-]+)'/g)].map(m => m[1]))];
+  assert.ok(screens.includes('home'));
+  for (const s of screens) {
+    for (const m of css.matchAll(new RegExp(`(^|[\\s,}])\\.${s}\\s*\\{([^}]*)\\}`, 'gm')))
+      assert.ok(!/(^|;|\s)(width|height)\s*:/.test(m[2]), `النمط .${s} يحدّد مقاس الشاشة «${s}» كلها`);
+  }
+});

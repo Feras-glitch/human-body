@@ -146,6 +146,29 @@ const ART = {
       <ellipse cx="200" cy="240" rx="16" ry="18"/><path d="M148 279 Q200 362 252 279 Z"/>
       <ellipse cx="80" cy="228" rx="25" ry="38"/><ellipse cx="320" cy="228" rx="25" ry="38"/></g>`;
   },
+  /* «ركّب الوجه» بالصور المولّدة: الصورة 1024 تُصغَّر إلى عرض 400 كالرسم بالكود.
+     الأساس صورة الوجه بلا ملامح، وكل قطعة مقصوصة من صورة الوجه الكامل بشكل موضع لمسها. */
+  imgScale: 400 / 1024,
+  blankFaceImg(fi) {
+    const k = ART.imgScale, [dx, dy, sc] = fi.blankFit || [0, 0, 1];
+    return `<g transform="scale(${k})"><g transform="translate(${dx} ${dy}) scale(${sc})"><image href="${fi.blank}" width="${fi.w}" height="${fi.h}"/></g></g>`;
+  },
+  piecesImg(fi) {
+    const k = ART.imgScale, sp = fi.spots, out = [];
+    const cut = (key, list) => {
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const [cx, cy, rx, ry] of list) { x0 = Math.min(x0, cx - rx); x1 = Math.max(x1, cx + rx); y0 = Math.min(y0, cy - ry); y1 = Math.max(y1, cy + ry); }
+      const hx = (x0 + x1) / 2, hy = (y0 + y1) / 2, id = `pc-${key}-${fi.src.length}`;
+      const clip = list.map(([cx, cy, rx, ry]) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`).join('');
+      return { home: [hx * k, hy * k], svg: `<g transform="scale(${k}) translate(${-hx} ${-hy})"><clipPath id="${id}">${clip}</clipPath>
+        <image href="${fi.src}" width="${fi.w}" height="${fi.h}" clip-path="url(#${id})"/>${list.map(([cx, cy, rx, ry]) => `<ellipse class="pc-ring" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#fff" stroke-width="6"/>`).join('')}</g>` };
+    };
+    if (sp.eye) out.push({ id: 'eye', ...cut('eye', sp.eye) });
+    if (sp.nose) out.push({ id: 'nose', ...cut('nose', sp.nose) });
+    if (sp.mouth) out.push({ id: 'mouth', ...cut('mouth', sp.mouth) });
+    (sp.ear || []).forEach((e, i) => out.push({ id: 'ear', key: i ? 'earR' : 'earL', ...cut(`ear${i}`, [e]) }));
+    return out;
+  },
   /* اليدان للعدّ: عشرة أصابع، يُنقر كل إصبع فيُضاء */
   hands() {
     const fingers = [];
