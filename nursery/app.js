@@ -438,7 +438,7 @@ const STEPS = {
     const g = GENDER();
     const svg = svgEl('svg', { viewBox: '0 0 400 600', class: 'build-svg' });
     svg.innerHTML = `<g class="base">${ART.blankFace(g)}</g><rect x="10" y="455" width="380" height="135" rx="28" class="tray"/>`;
-    const pieces = ART.pieces();
+    const pieces = ART.pieces(g);
     const trayX = [345, 270, 200, 130, 55];
     let placed = 0;
     pieces.forEach((p, i) => {

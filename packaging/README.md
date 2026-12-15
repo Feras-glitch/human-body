@@ -91,6 +91,14 @@ D8_JAR=$DL/lib/jadx-1.5.1-all.jar SIGNER_JAR=$DL/uber-apk-signer-1.3.0.jar packa
 `tools/en-android-src.py`). بصمة محتواها تبدأ بـ`en-`، فلا تُثبَّت فيها حزمة تحديث للعربية ولا العكس. النطق بصوت إنجليزي على الجهاز،
 والآيات لا تُقرأ آلياً. كتبها: `npm run books:en` ← `build/en/pdf`.
 
+## نسخة الحضانة «أنا وجسمي» (تطبيق مستقل رابع)
+بالأدوات نفسها: `packaging/build-nursery-android.sh` و`packaging/build-nursery-windows.sh`، فيخرج `dist/AnaWaJismi-Android-*.apk`
+و`dist/AnaWaJismi-Windows-*-{portable.zip,Setup.exe}`. أصولها مجلد `nursery/` كما هو (بلا ملفات `*.md` ولا `sw.js`)، وملفاتها الخاصة في `packaging/nursery/`:
+جسر أندرويد يعطي أصوات الجهاز للعربية والإنجليزية والصينية (`ttsHas` في `MainActivity.java`)، وموارد الاسم والأيقونة، وغلاف Electron ومُثبِّته.
+هويتها منفصلة: أندرويد `com.feras.humanbody.nursery`؛ ويندوز `AnaWaJismi.exe` و`%APPDATA%\AnaWaJismi`.
+مفتاح أندرويد يُمرَّر بـ`NURSERY_KEYSTORE` و`NURSERY_KEYSTORE_PASS` (والاسم المستعار `NURSERY_KEY_ALIAS`، وافتراضه `nursery`)؛ وبدونه يوقَّع بمفتاح التجربة ويُلحق `-test` باسم الملف.
+النسخة الموقّعة بمفتاح التجربة لا تُحدَّث بنسخة موقّعة بالمفتاح الحقيقي: تُزال أولاً، فتُصدَّر التسجيلات قبل ذلك.
+
 ## استوديو جسم الإنسان (للفريق)
 `bash packaging/build-studio-android.sh` يبني `dist/HumanBody-Studio-<الإصدار>.apk`: تطبيق مستقل (`com.feras.humanbody.studio`) بالأدوات والمفتاح نفسيهما، أصوله `studio/` وخطوط التطبيق. لا يُوزَّع للأطفال. انظر `docs/24-استوديو-جسم-الإنسان.md`.
 

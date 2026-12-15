@@ -256,6 +256,8 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface public boolean ttsReady() { return ttsReady; }
         @JavascriptInterface public boolean ttsArabic() { return ttsArabic; }
+        /** صوت مثبّت على الجهاز لهذه اللغة، لا يحتاج شبكة؟ («أنا وجسمي» تنطق العربية والإنجليزية والصينية) */
+        @JavascriptInterface public boolean ttsHas(String lang) { return ttsReady && lang != null && localVoice(Locale.forLanguageTag(lang)) != null; }
 
         @JavascriptInterface public void speak(String text, String lang, float rate) {
             if (!ttsReady || text == null) return;

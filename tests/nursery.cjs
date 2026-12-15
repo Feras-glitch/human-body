@@ -92,3 +92,19 @@ test('صور المشاهد: كل مشهد له صورة للولد وأخرى �
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   for (const f of fs.readdirSync(path.join(root, 'img')).filter(f => f.startsWith('n-'))) assert.ok(sw.includes(`'img/${f}'`), `ليس في CORE: ${f}`);
 });
+
+test('رسم الوجه: قطع التركيب ظاهرة في الصندوق، ومواضع اللمس فوق أجزائها', () => {
+  const { ART } = require(path.join(root, 'art.js'));
+  for (const g of ['boy', 'girl']) {
+    const svg = ART.face(g);
+    assert.ok(svg.includes('<svg') && svg.includes('</svg>'), g);
+    for (const p of ART.pieces(g)) {
+      /* كل قطعة مرسومة حول (0,0)، فلا إزاحة رأسية بقيت فيها تُخرجها من الصندوق */
+      const m = p.svg.match(/^<g transform="translate\((-?[\d.]+) (-?[\d.]+)\)/);
+      const dy = m ? Number(m[2]) : 0;
+      assert.ok(Math.abs(dy + p.home[1]) < 1 || Math.abs(dy) < 1, `${p.key || p.id}: القطعة خارج موضعها (${dy})`);
+    }
+  }
+  const [[ex, ey]] = FACE_SPOTS.ear, [[nx, ny]] = FACE_SPOTS.nose, [[mx, my]] = FACE_SPOTS.mouth;
+  assert.deepEqual([ex, ey, nx, ny, mx, my], [80, 228, 200, 240, 200, 298]);
+});
