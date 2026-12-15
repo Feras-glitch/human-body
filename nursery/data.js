@@ -26,9 +26,25 @@ BODY.girl.spots = BODY.boy.spots;
 /* صور الوجه المولّدة لنشاط «أين الأنف؟» و«ركّب الوجه» (1024×1024).
    ما دام ready=false يُستعمل الوجه المرسوم بالكود في art.js. عند وصول الصور:
    تُضبط spots لكل صورة، وblankFit = [dx, dy, scale] يطابق الوجه بلا ملامح على الوجه الكامل. */
+/* صور الوجه المولَّدة (1024×1024). مناطق اللمس بإحداثيات الصورة نفسها.
+   cut: حدود قطع القطع في لعبة «ركّب الوجه» (العين مع حاجبها).
+   blankHas: ما بقي ظاهرًا في الوجه الفارغ فلا يُجعل قطعة (الأذنان موجودتان فيه). */
+const FACE_IMG_SPOTS = {
+  eye: [[418, 462, 58, 52], [608, 462, 58, 52]],
+  ear: [[298, 524, 50, 68], [728, 524, 50, 68]],
+  nose: [[516, 528, 38, 26]],
+  mouth: [[517, 603, 78, 44]],
+  tooth: [[518, 577, 62, 12]],
+  tongue: [[518, 618, 38, 22]],
+  hair: [[512, 228, 255, 92]],
+};
+const FACE_IMG_CUT = {
+  eye: [[412, 440, 74, 86], [612, 440, 74, 86]],
+  mouth: [[517, 603, 84, 50]],
+};
 const FACE_IMG = {
-  boy: { ready: false, src: 'img/n-face-b.webp', blank: 'img/n-face-blank-b.webp', w: 1024, h: 1024, blankFit: [0, 0, 1], spots: {} },
-  girl: { ready: false, src: 'img/n-face-g.webp', blank: 'img/n-face-blank-g.webp', w: 1024, h: 1024, blankFit: [0, 0, 1], spots: {} },
+  boy: { ready: true, src: 'img/n-face-b.webp', blank: 'img/n-face-blank-b.webp', w: 1024, h: 1024, blankFit: [0, 0, 1], spots: FACE_IMG_SPOTS, cut: FACE_IMG_CUT, blankHas: ['ear'] },
+  girl: { ready: true, src: 'img/n-face-g.webp', blank: 'img/n-face-blank-g.webp', w: 1024, h: 1024, blankFit: [0, 0, 1], spots: FACE_IMG_SPOTS, cut: FACE_IMG_CUT, blankHas: ['ear'] },
 };
 
 /* الكلمات. pic: أين تُرسم — face (الوجه المرسوم) أو body (صورة الطفل) أو back أو img (صورة عضو) أو scene (صورة مشهد للولد أو البنت: img/n-<scene>-b|g.webp، والرمز التعبيري emoji احتياط إن لم تُحمَّل). obj: صورة الشيء وحده في نشاط المطابقة: img/n-obj-<obj>.webp */

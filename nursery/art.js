@@ -161,12 +161,14 @@ const ART = {
       const hx = (x0 + x1) / 2, hy = (y0 + y1) / 2, id = `pc-${key}-${fi.src.length}`;
       const clip = list.map(([cx, cy, rx, ry]) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`).join('');
       return { home: [hx * k, hy * k], svg: `<g transform="scale(${k}) translate(${-hx} ${-hy})"><clipPath id="${id}">${clip}</clipPath>
+        <ellipse class="pc-hit" cx="${hx}" cy="${hy}" rx="${Math.max((x1 - x0) / 2, 120)}" ry="${Math.max((y1 - y0) / 2, 100)}" fill="#000" fill-opacity="0"/>
         <image href="${fi.src}" width="${fi.w}" height="${fi.h}" clip-path="url(#${id})"/>${list.map(([cx, cy, rx, ry]) => `<ellipse class="pc-ring" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#fff" stroke-width="6"/>`).join('')}</g>` };
     };
-    if (sp.eye) out.push({ id: 'eye', ...cut('eye', sp.eye) });
-    if (sp.nose) out.push({ id: 'nose', ...cut('nose', sp.nose) });
-    if (sp.mouth) out.push({ id: 'mouth', ...cut('mouth', sp.mouth) });
-    (sp.ear || []).forEach((e, i) => out.push({ id: 'ear', key: i ? 'earR' : 'earL', ...cut(`ear${i}`, [e]) }));
+    const area = k => (fi.cut && fi.cut[k]) || sp[k], kept = fi.blankHas || [];
+    if (sp.eye) out.push({ id: 'eye', ...cut('eye', area('eye')) });
+    if (sp.nose) out.push({ id: 'nose', ...cut('nose', area('nose')) });
+    if (sp.mouth) out.push({ id: 'mouth', ...cut('mouth', area('mouth')) });
+    if (!kept.includes('ear')) (sp.ear || []).forEach((e, i) => out.push({ id: 'ear', key: i ? 'earR' : 'earL', ...cut(`ear${i}`, [e]) }));
     return out;
   },
   /* اليدان للعدّ: عشرة أصابع، يُنقر كل إصبع فيُضاء */

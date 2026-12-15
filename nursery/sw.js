@@ -1,6 +1,6 @@
 /* «أنا وجسمي» — يحفظ ملفات التطبيق على الجهاز ليعمل بلا إنترنت.
    غيّر VERSION عند كل تحديث للملفات ليأخذ الجهاز النسخة الجديدة. */
-const VERSION = 'ana-wa-jismi-4';
+const VERSION = 'ana-wa-jismi-5';
 const CORE = [
   './', 'index.html', 'app.css', 'app.js', 'data.js', 'art.js', 'audio/index.js', 'manifest.webmanifest',
   'fonts/BalooBhaijaan2-Variable.ttf',
@@ -12,6 +12,7 @@ const CORE = [
   'img/n-after-eat-b.webp', 'img/n-after-eat-g.webp', 'img/n-breathe-b.webp', 'img/n-breathe-g.webp',
   'img/n-brush-b.webp', 'img/n-brush-g.webp', 'img/n-clap-b.webp', 'img/n-clap-g.webp',
   'img/n-drink-b.webp', 'img/n-drink-g.webp', 'img/n-early-b.webp', 'img/n-early-g.webp',
+  'img/n-face-b.webp', 'img/n-face-g.webp', 'img/n-face-blank-b.webp', 'img/n-face-blank-g.webp',
   'img/n-eat-b.webp', 'img/n-eat-g.webp', 'img/n-fruit-b.webp', 'img/n-fruit-g.webp',
   'img/n-hear-b.webp', 'img/n-hear-g.webp', 'img/n-jump-b.webp', 'img/n-jump-g.webp',
   'img/n-obj-bell.webp', 'img/n-obj-flower.webp', 'img/n-obj-rainbow.webp', 'img/n-obj-strawberry.webp',

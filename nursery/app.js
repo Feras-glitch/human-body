@@ -448,21 +448,22 @@ const STEPS = {
     const useImg = fi && fi.ready;
     svg.innerHTML = `<g class="base">${useImg ? ART.blankFaceImg(fi) : ART.blankFace(g)}</g><rect x="10" y="455" width="380" height="135" rx="28" class="tray"/>`;
     const pieces = useImg ? ART.piecesImg(fi) : ART.pieces(g);
-    const trayX = [345, 270, 200, 130, 55];
+    const trayX = pieces.length <= 3 ? [290, 165, 70] : [345, 270, 200, 130, 55];
+    const trayS = useImg ? 1.25 : 0.62, dragS = useImg ? 1.1 : 0.9; /* قطع الصور صغيرة فتُكبَّر في الصندوق */
     let placed = 0;
     pieces.forEach((p, i) => {
       const gEl = svgEl('g', { class: 'piece', 'data-k': p.key || p.id }); gEl.innerHTML = p.svg;
       const tray = [trayX[i], 522];
       const set = (x, y, s) => gEl.setAttribute('transform', `translate(${x} ${y}) scale(${s})`);
-      set(tray[0], tray[1], 0.62);
+      set(tray[0], tray[1], trayS);
       let drag = null;
       const pt = ev => { const q = svg.createSVGPoint(); q.x = ev.clientX; q.y = ev.clientY; return q.matrixTransform(svg.getScreenCTM().inverse()); };
       gEl.addEventListener('pointerdown', ev => {
         if (gEl.classList.contains('done')) return;
         ev.preventDefault(); gEl.setPointerCapture(ev.pointerId); svg.append(gEl);
-        drag = true; Sfx.pop(); Audio_.play(`w.${p.id}`); const q = pt(ev); set(q.x, q.y, 0.9);
+        drag = true; Sfx.pop(); Audio_.play(`w.${p.id}`); const q = pt(ev); set(q.x, q.y, dragS);
       });
-      gEl.addEventListener('pointermove', ev => { if (!drag) return; const q = pt(ev); set(q.x, q.y, 0.9); });
+      gEl.addEventListener('pointermove', ev => { if (!drag) return; const q = pt(ev); set(q.x, q.y, dragS); });
       const drop = async ev => {
         if (!drag) return; drag = false;
         const q = pt(ev);
@@ -470,7 +471,7 @@ const STEPS = {
           set(p.home[0], p.home[1], 1); gEl.classList.add('done'); placed++; markHeard(p.id);
           Sfx.pop(); await Audio_.play(`w.${p.id}`);
           if (placed === pieces.length) { celebrate(stage); await Audio_.seq('p.good', 'p.great'); stage.append(h('div', { class: 'row' }, nextBtn(next))); }
-        } else { Sfx.oops(); set(tray[0], tray[1], 0.62); }
+        } else { Sfx.oops(); set(tray[0], tray[1], trayS); }
       };
       gEl.addEventListener('pointerup', drop); gEl.addEventListener('pointercancel', drop);
       svg.append(gEl);

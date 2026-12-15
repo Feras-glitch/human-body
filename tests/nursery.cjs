@@ -118,3 +118,19 @@ test('لا نمط يحدّد عرض شاشة أو ارتفاعها (الرئيس
       assert.ok(!/(^|;|\s)(width|height)\s*:/.test(m[2]), `النمط .${s} يحدّد مقاس الشاشة «${s}» كلها`);
   }
 });
+
+test('صور الوجه المولَّدة: الملفات موجودة، ولكل جزء يُسأل عنه موضع لمس داخل الصورة، والقطع تُقصّ منها', () => {
+  const { ART } = require(path.join(root, 'art.js'));
+  for (const g of ['boy', 'girl']) {
+    const fi = D.FACE_IMG[g];
+    if (!fi.ready) continue;
+    for (const f of [fi.src, fi.blank]) assert.ok(fs.existsSync(path.join(root, f)), `صورة ناقصة: ${f}`);
+    for (const k of Object.keys(FACE_SPOTS)) {
+      assert.ok(fi.spots[k] && fi.spots[k].length, `${g}: لا موضع لمس لـ ${k}`);
+      for (const [cx, cy, rx, ry] of fi.spots[k]) assert.ok(cx - rx >= 0 && cy - ry >= 0 && cx + rx <= fi.w && cy + ry <= fi.h, `${g}/${k}: خارج الصورة`);
+    }
+    const ps = ART.piecesImg(fi);
+    assert.ok(ps.length >= 3 && ps.every(p => p.svg.includes(fi.src) && p.home[0] > 0 && p.home[0] < 400 && p.home[1] > 0 && p.home[1] < 400), g);
+    if ((fi.blankHas || []).includes('ear')) assert.ok(!ps.some(p => p.id === 'ear'), `${g}: الأذن ظاهرة في الوجه الفارغ فلا تكون قطعة`);
+  }
+});
