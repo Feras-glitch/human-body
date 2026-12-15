@@ -74,3 +74,21 @@ test('صفحة «كلماتي»: لكل وحدة كلمات، ولكل كلمة 
   }
   assert.equal(seen.size, Object.keys(D.WORDS).length * 2);
 });
+
+test('صور المشاهد: كل مشهد له صورة للولد وأخرى للبنت، وكل شيء في المطابقة له صورة', () => {
+  const root = path.join(__dirname, '..', 'nursery');
+  const scenes = new Set();
+  for (const w of Object.values(D.WORDS)) if (w.scene) scenes.add(w.scene);
+  for (const c of Object.values(D.COMMANDS)) if (c.scene) scenes.add(c.scene);
+  for (const p of Object.values(D.PHRASES)) if (p.scene) scenes.add(p.scene);
+  for (const s of Object.values(D.STORIES)) for (const f of s.frames) if (f.scene) scenes.add(f.scene);
+  assert.ok(scenes.size >= 31, `عدد المشاهد ${scenes.size}`);
+  for (const k of scenes) for (const g of ['b', 'g']) assert.ok(fs.existsSync(path.join(root, `img/n-${k}-${g}.webp`)), `غير موجود: n-${k}-${g}`);
+  for (const w of Object.values(D.WORDS)) {
+    if (w.obj) assert.ok(fs.existsSync(path.join(root, `img/n-obj-${w.obj}.webp`)), `غير موجود: n-obj-${w.obj}`);
+    assert.notEqual(w.pic, 'emoji', 'بقيت كلمة برمز تعبيري');
+  }
+  for (const s of Object.values(D.STORIES)) for (const f of s.frames) assert.ok(f.scene, `إطار بلا صورة: ${f.id}`);
+  const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  for (const f of fs.readdirSync(path.join(root, 'img')).filter(f => f.startsWith('n-'))) assert.ok(sw.includes(`'img/${f}'`), `ليس في CORE: ${f}`);
+});

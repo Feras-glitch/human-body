@@ -194,11 +194,22 @@ function figure(kind, opts = {}) {
   return api;
 }
 
+/* صورة مشهد للولد أو البنت بحسب اختيار الطفل؛ إن لم تُحمَّل الصورة يظهر الرمز التعبيري مكانها */
+const sceneSrc = key => `img/n-${key}-${G()}.webp`;
+const objSrc = key => `img/n-obj-${key}.webp`;
+function imgOr(src, emoji, cls = '') {
+  const im = h('img', { src, alt: '', class: cls, draggable: 'false' });
+  im.addEventListener('error', () => { if (emoji) im.replaceWith(h('span', { class: 'emo ' + cls }, emoji)); });
+  return im;
+}
+function scenePic(key, emoji, cls = '') { return h('div', { class: 'pic pic-scene' }, imgOr(sceneSrc(key), emoji, cls)); }
+
 /* صورة الكلمة حيث كانت */
 function wordPicture(k, opts = {}) {
   const w = WORDS[k];
   if (w.pic === 'face' || w.pic === 'body' || w.pic === 'back') { const f = figure(w.pic, { mark: opts.mark === false ? null : k }); if (opts.both !== false && w.two) { /* كل المواضع معلَّمة أصلاً */ } return f.el; }
   if (w.pic === 'img') return h('div', { class: 'pic pic-img' }, h('img', { src: w.img, alt: '' }));
+  if (w.scene) return scenePic(w.scene, w.emoji);
   if (w.organ) return h('div', { class: 'pic pic-emoji' }, h('span', { class: 'emo' }, ART.organEmoji[w.organ]), h('span', { class: 'emo small' }, w.emoji));
   return h('div', { class: 'pic pic-emoji' }, h('span', { class: 'emo' }, w.emoji));
 }
@@ -413,6 +424,7 @@ const STEPS = {
       const key = step.c[j], c = COMMANDS[key];
       let pic;
       if (c.show) { const w = WORDS[c.show]; const kind = w ? w.pic : 'body'; pic = figure(kind === 'face' ? 'face' : 'body', { mark: c.show }).el; }
+      else if (c.scene) pic = scenePic(c.scene, c.emoji, 'pop-in');
       else pic = h('div', { class: 'pic pic-emoji' }, h('span', { class: 'emo bounce' }, c.emoji));
       const did = btn('فَعَلْتُ! 👍', async () => { celebrate(stage); await Audio_.play('p.good'); j++; j < step.c.length ? one() : next(); }, 'did');
       stage.replaceChildren(h('div', { class: 'card tpr' }, pic, h('div', { class: 'words' }, lineText(`c.${key}`, 'word'))),
@@ -477,7 +489,7 @@ const STEPS = {
     const colors = ['#ffb84d', '#4db6ff', '#b07cff', '#4dd08a', '#ff6b8a'];
     let sel = null, made = 0;
     const left = h('div', { class: 'col' }), right = h('div', { class: 'col' });
-    const objs = step.w.map(k => h('button', { class: 'm-item', type: 'button', 'data-k': k }, h('span', { class: 'emo' }, WORDS[k].emoji)));
+    const objs = step.w.map(k => h('button', { class: 'm-item m-obj', type: 'button', 'data-k': k }, WORDS[k].obj ? imgOr(objSrc(WORDS[k].obj), WORDS[k].emoji) : h('span', { class: 'emo' }, WORDS[k].emoji)));
     const orgs = shuffle(step.w).map(k => h('button', { class: 'm-item', type: 'button', 'data-k': k }, h('span', { class: 'emo' }, ART.organEmoji[WORDS[k].organ])));
     objs.forEach(o => { right.append(o); o.addEventListener('click', () => { if (o.disabled) return; objs.forEach(x => x.classList.remove('sel')); o.classList.add('sel'); sel = o; Audio_.play(`w.${o.dataset.k}`); }); });
     orgs.forEach(o => { left.append(o); o.addEventListener('click', async () => {
@@ -503,7 +515,7 @@ const STEPS = {
         Audio_.play(`st.${step.id}`); return;
       }
       const f = st.frames[j];
-      stage.replaceChildren(h('div', { class: 'card story' }, h('div', { class: 'pic pic-emoji' }, h('span', { class: 'emo pop-in' }, f.e)), h('div', { class: 'words' }, lineText(`st.${step.id}.${f.id}`, 'sent'))),
+      stage.replaceChildren(h('div', { class: 'card story' }, (f.scene ? scenePic(f.scene, f.e, 'pop-in') : h('div', { class: 'pic pic-emoji' }, h('span', { class: 'emo pop-in' }, f.e))), h('div', { class: 'words' }, lineText(`st.${step.id}.${f.id}`, 'sent'))),
         h('div', { class: 'story-dots' }, st.frames.map((_, i) => h('i', { class: i <= j ? 'on' : '' }))),
         h('div', { class: 'row' }, speakerBtn(() => Audio_.play(`st.${step.id}.${f.id}`)), nextBtn(() => { j++; j < st.frames.length ? one() : next(); })));
       Audio_.play(`st.${step.id}.${f.id}`);
@@ -518,11 +530,11 @@ const STEPS = {
     const slots = h('div', { class: 'slots' }, want.map((_, i) => h('div', { class: 'slot' }, h('b', {}, AR_DIGITS(i + 1)))));
     const pool = h('div', { class: 'choices' });
     for (const f of shuffle(want)) {
-      const c = h('button', { class: 'choice', type: 'button' }, h('div', { class: 'pic pic-emoji' }, h('span', { class: 'emo' }, f.e)));
+      const c = h('button', { class: 'choice', type: 'button' }, f.scene ? scenePic(f.scene, f.e) : h('div', { class: 'pic pic-emoji' }, h('span', { class: 'emo' }, f.e)));
       c.addEventListener('click', async () => {
         if (c.disabled) return;
         if (f.id === want[got].id) {
-          c.disabled = true; c.classList.add('ok'); slots.children[got].append(h('span', { class: 'emo' }, f.e)); slots.children[got].classList.add('full'); got++;
+          c.disabled = true; c.classList.add('ok'); slots.children[got].append(f.scene ? imgOr(sceneSrc(f.scene), f.e) : h('span', { class: 'emo' }, f.e)); slots.children[got].classList.add('full'); got++;
           Sfx.pop(); await Audio_.play(`st.${step.id}.${f.id}`);
           if (got === want.length) { celebrate(stage); await Audio_.play('p.good'); stage.append(h('div', { class: 'row' }, nextBtn(next))); }
         } else { Sfx.oops(); shake(c); await Audio_.play(`st.${step.id}.${f.id}`); Audio_.play('p.again'); }
@@ -539,7 +551,9 @@ const STEPS = {
     const icons = { beforeEat: '🍽️', afterEat: '🤲' };
     const one = () => {
       const k = step.p[j];
-      stage.replaceChildren(h('div', { class: 'card learn' }, h('div', { class: 'pic pic-emoji' }, h('span', { class: 'emo' }, icons[k] || '🙂')), h('div', { class: 'words' }, lineText(`p.${k}`, 'sent'))),
+      const ph = PHRASES[k];
+      const pic = ph.scene ? scenePic(ph.scene, icons[k]) : h('div', { class: 'pic pic-emoji' }, h('span', { class: 'emo' }, icons[k] || '🙂'));
+      stage.replaceChildren(h('div', { class: 'card learn' }, pic, h('div', { class: 'words' }, lineText(`p.${k}`, 'sent'))),
         h('div', { class: 'row' }, speakerBtn(() => Audio_.play(`p.${k}`)), nextBtn(() => { j++; j < step.p.length ? one() : next(); })));
       Audio_.play(`p.${k}`);
     };
@@ -648,7 +662,7 @@ const PARENT = {
       tb.append(h('tr', { class: 'grp' }, h('td', { colspan: cols.length }, `${u.icon} ${u.title} — ${u.en}`)));
       for (const k of unitWords(u)) {
         const w = WORDS[k];
-        tb.append(h('tr', {}, h('td', { class: 'emo-cell' }, w.emoji || (w.organ ? ART.organEmoji[w.organ] : '•')), h('td', { class: 'ar' }, w.ar), h('td', { class: 'tr' }, w.tr), showEn() ? h('td', {}, w.en) : '', showZh() ? h('td', { class: 'zh' }, w.zh) : '', showZh() ? h('td', { class: 'py' }, w.py) : '',
+        tb.append(h('tr', {}, h('td', { class: 'emo-cell' }, w.scene ? imgOr(sceneSrc(w.scene), w.emoji) : (w.emoji || (w.organ ? ART.organEmoji[w.organ] : '•'))), h('td', { class: 'ar' }, w.ar), h('td', { class: 'tr' }, w.tr), showEn() ? h('td', {}, w.en) : '', showZh() ? h('td', { class: 'zh' }, w.zh) : '', showZh() ? h('td', { class: 'py' }, w.py) : '',
           h('td', { class: 'small' }, h('span', { class: 'ar' }, w.s), h('br'), w.sen), h('td', {}, btn('🔊', () => Audio_.seq(`w.${k}`, `s.${k}`), 'mini'))));
       }
     }

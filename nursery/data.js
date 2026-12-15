@@ -23,7 +23,7 @@ const BODY = { /* مواضع الأجزاء على صورة الولد/البن�
 };
 BODY.girl.spots = BODY.boy.spots;
 
-/* الكلمات. pic: أين تُرسم — face (الوجه المرسوم) أو body (صورة الطفل) أو back أو img (صورة عضو) أو emoji */
+/* الكلمات. pic: أين تُرسم — face (الوجه المرسوم) أو body (صورة الطفل) أو back أو img (صورة عضو) أو scene (صورة مشهد للولد أو البنت: img/n-<scene>-b|g.webp، والرمز التعبيري emoji احتياط إن لم تُحمَّل). obj: صورة الشيء وحده في نشاط المطابقة: img/n-obj-<obj>.webp */
 const WORDS = {
   /* ١ وجهي */
   eye:    { ar: 'عَيْنٌ', en: 'eye', zh: '眼睛', py: 'yǎnjing', tr: 'ʿayn', s: 'هٰذِهِ عَيْنِي', sen: 'This is my eye.', q: 'أَيْنَ الْعَيْنُ؟', two: 'لِي عَيْنانِ', twoEn: 'I have two eyes.', pic: 'face' },
@@ -45,29 +45,29 @@ const WORDS = {
   knee:     { ar: 'رُكْبَةٌ', en: 'knee', zh: '膝盖', py: 'xīgài', tr: 'rukba', s: 'هٰذِهِ رُكْبَتِي', sen: 'This is my knee.', q: 'أَيْنَ الرُّكْبَةُ؟', pic: 'body' },
   foot:     { ar: 'قَدَمٌ', en: 'foot', zh: '脚', py: 'jiǎo', tr: 'qadam', s: 'هٰذِهِ قَدَمِي', sen: 'This is my foot.', q: 'أَيْنَ الْقَدَمُ؟', pic: 'body' },
   /* ٣ حواسي: الفعل وعضوه */
-  see:   { ar: 'أَرَى', en: 'I see', zh: '我看', py: 'wǒ kàn', tr: 'arā', s: 'أَرَى بِعَيْنَيَّ', sen: 'I see with my eyes.', q: 'بِماذا أَرَى؟', organ: 'eye', emoji: '🌈', pic: 'emoji' },
-  hear:  { ar: 'أَسْمَعُ', en: 'I hear', zh: '我听', py: 'wǒ tīng', tr: 'asmaʿu', s: 'أَسْمَعُ بِأُذُنَيَّ', sen: 'I hear with my ears.', q: 'بِماذا أَسْمَعُ؟', organ: 'ear', emoji: '🔔', pic: 'emoji' },
-  smell: { ar: 'أَشَمُّ', en: 'I smell', zh: '我闻', py: 'wǒ wén', tr: 'ashammu', s: 'أَشَمُّ بِأَنْفِي', sen: 'I smell with my nose.', q: 'بِماذا أَشَمُّ؟', organ: 'nose', emoji: '🌸', pic: 'emoji' },
-  taste: { ar: 'أَذُوقُ', en: 'I taste', zh: '我尝', py: 'wǒ cháng', tr: 'adhūqu', s: 'أَذُوقُ بِلِسانِي', sen: 'I taste with my tongue.', q: 'بِماذا أَذُوقُ؟', organ: 'tongue', emoji: '🍓', pic: 'emoji' },
-  touch: { ar: 'أَلْمِسُ', en: 'I touch', zh: '我摸', py: 'wǒ mō', tr: 'almisu', s: 'أَلْمِسُ بِيَدِي', sen: 'I touch with my hand.', q: 'بِماذا أَلْمِسُ؟', organ: 'hand', emoji: '🧸', pic: 'emoji' },
+  see:   { ar: 'أَرَى', en: 'I see', zh: '我看', py: 'wǒ kàn', tr: 'arā', s: 'أَرَى بِعَيْنَيَّ', sen: 'I see with my eyes.', q: 'بِماذا أَرَى؟', organ: 'eye', emoji: '🌈', pic: 'scene', scene: 'see', obj: 'rainbow' },
+  hear:  { ar: 'أَسْمَعُ', en: 'I hear', zh: '我听', py: 'wǒ tīng', tr: 'asmaʿu', s: 'أَسْمَعُ بِأُذُنَيَّ', sen: 'I hear with my ears.', q: 'بِماذا أَسْمَعُ؟', organ: 'ear', emoji: '🔔', pic: 'scene', scene: 'hear', obj: 'bell' },
+  smell: { ar: 'أَشَمُّ', en: 'I smell', zh: '我闻', py: 'wǒ wén', tr: 'ashammu', s: 'أَشَمُّ بِأَنْفِي', sen: 'I smell with my nose.', q: 'بِماذا أَشَمُّ؟', organ: 'nose', emoji: '🌸', pic: 'scene', scene: 'smell', obj: 'flower' },
+  taste: { ar: 'أَذُوقُ', en: 'I taste', zh: '我尝', py: 'wǒ cháng', tr: 'adhūqu', s: 'أَذُوقُ بِلِسانِي', sen: 'I taste with my tongue.', q: 'بِماذا أَذُوقُ؟', organ: 'tongue', emoji: '🍓', pic: 'scene', scene: 'taste', obj: 'strawberry' },
+  touch: { ar: 'أَلْمِسُ', en: 'I touch', zh: '我摸', py: 'wǒ mō', tr: 'almisu', s: 'أَلْمِسُ بِيَدِي', sen: 'I touch with my hand.', q: 'بِماذا أَلْمِسُ؟', organ: 'hand', emoji: '🧸', pic: 'scene', scene: 'touch', obj: 'teddy' },
   /* ٤ أتحرك */
-  walk:  { ar: 'أَمْشِي', en: 'I walk', zh: '我走', py: 'wǒ zǒu', tr: 'amshī', s: 'أَنا أَمْشِي', sen: 'I am walking.', emoji: '🚶', pic: 'emoji' },
-  run:   { ar: 'أَجْرِي', en: 'I run', zh: '我跑', py: 'wǒ pǎo', tr: 'ajrī', s: 'أَنا أَجْرِي', sen: 'I am running.', emoji: '🏃', pic: 'emoji' },
-  clap:  { ar: 'أُصَفِّقُ', en: 'I clap', zh: '我拍手', py: 'wǒ pāishǒu', tr: 'uṣaffiqu', s: 'أَنا أُصَفِّقُ', sen: 'I am clapping.', emoji: '👏', pic: 'emoji' },
-  eat:   { ar: 'آكُلُ', en: 'I eat', zh: '我吃', py: 'wǒ chī', tr: 'ākulu', s: 'أَنا آكُلُ', sen: 'I am eating.', emoji: '🍽️', pic: 'emoji' },
-  drink: { ar: 'أَشْرَبُ', en: 'I drink', zh: '我喝', py: 'wǒ hē', tr: 'ashrabu', s: 'أَنا أَشْرَبُ', sen: 'I am drinking.', emoji: '🥛', pic: 'emoji' },
-  sleep: { ar: 'أَنامُ', en: 'I sleep', zh: '我睡觉', py: 'wǒ shuìjiào', tr: 'anāmu', s: 'أَنا أَنامُ', sen: 'I am sleeping.', emoji: '😴', pic: 'emoji' },
+  walk:  { ar: 'أَمْشِي', en: 'I walk', zh: '我走', py: 'wǒ zǒu', tr: 'amshī', s: 'أَنا أَمْشِي', sen: 'I am walking.', emoji: '🚶', pic: 'scene', scene: 'walk' },
+  run:   { ar: 'أَجْرِي', en: 'I run', zh: '我跑', py: 'wǒ pǎo', tr: 'ajrī', s: 'أَنا أَجْرِي', sen: 'I am running.', emoji: '🏃', pic: 'scene', scene: 'run' },
+  clap:  { ar: 'أُصَفِّقُ', en: 'I clap', zh: '我拍手', py: 'wǒ pāishǒu', tr: 'uṣaffiqu', s: 'أَنا أُصَفِّقُ', sen: 'I am clapping.', emoji: '👏', pic: 'scene', scene: 'clap' },
+  eat:   { ar: 'آكُلُ', en: 'I eat', zh: '我吃', py: 'wǒ chī', tr: 'ākulu', s: 'أَنا آكُلُ', sen: 'I am eating.', emoji: '🍽️', pic: 'scene', scene: 'eat' },
+  drink: { ar: 'أَشْرَبُ', en: 'I drink', zh: '我喝', py: 'wǒ hē', tr: 'ashrabu', s: 'أَنا أَشْرَبُ', sen: 'I am drinking.', emoji: '🥛', pic: 'scene', scene: 'drink' },
+  sleep: { ar: 'أَنامُ', en: 'I sleep', zh: '我睡觉', py: 'wǒ shuìjiào', tr: 'anāmu', s: 'أَنا أَنامُ', sen: 'I am sleeping.', emoji: '😴', pic: 'scene', scene: 'sleep' },
   /* ٥ داخل جسمي */
   heart:   { ar: 'قَلْبٌ', en: 'heart', zh: '心脏', py: 'xīnzàng', tr: 'qalb', s: 'قَلْبِي يَدُقُّ: دُمْ، دُمْ', sen: 'My heart beats: dum, dum.', q: 'أَيْنَ الْقَلْبُ؟', img: 'img/sv-heart-ext.webp', pic: 'img' },
   lungs:   { ar: 'رِئَتانِ', en: 'lungs', zh: '肺', py: 'fèi', tr: 'riʾatān', s: 'أَتَنَفَّسُ بِرِئَتَيَّ', sen: 'I breathe with my lungs.', q: 'أَيْنَ الرِّئَتانِ؟', img: 'img/sv-lungs.webp', pic: 'img' },
   bones:   { ar: 'عِظامٌ', en: 'bones', zh: '骨头', py: 'gǔtou', tr: 'ʿiẓām', s: 'عِظامِي قَوِيَّةٌ', sen: 'My bones are strong.', q: 'أَيْنَ الْعِظامُ؟', img: 'img/sv-skeleton.webp', pic: 'img' },
   stomach: { ar: 'مَعِدَةٌ', en: 'stomach', zh: '胃', py: 'wèi', tr: 'maʿida', s: 'الطَّعامُ يَذْهَبُ إِلَى مَعِدَتِي', sen: 'Food goes to my stomach.', q: 'أَيْنَ الْمَعِدَةُ؟', img: 'img/sv-stomach.webp', pic: 'img' },
   /* ٦ أعتني بجسمي */
-  wash:   { ar: 'أَغْسِلُ يَدَيَّ', en: 'I wash my hands', zh: '我洗手', py: 'wǒ xǐ shǒu', tr: 'aghsilu yadayya', s: 'أَغْسِلُ يَدَيَّ بِالْماءِ وَالصّابُونِ', sen: 'I wash my hands with water and soap.', emoji: '🧼', pic: 'emoji' },
-  brush:  { ar: 'أُنَظِّفُ أَسْنانِي', en: 'I brush my teeth', zh: '我刷牙', py: 'wǒ shuā yá', tr: 'unaẓẓifu asnānī', s: 'أُنَظِّفُ أَسْنانِي بِالْفُرْشاةِ', sen: 'I clean my teeth with the brush.', emoji: '🪥', pic: 'emoji' },
-  water:  { ar: 'أَشْرَبُ الْماءَ', en: 'I drink water', zh: '我喝水', py: 'wǒ hē shuǐ', tr: 'ashrabu al-māʾ', s: 'أَشْرَبُ الْماءَ كُلَّ يَوْمٍ', sen: 'I drink water every day.', emoji: '💧', pic: 'emoji' },
-  fruit:  { ar: 'آكُلُ الْفاكِهَةَ', en: 'I eat fruit', zh: '我吃水果', py: 'wǒ chī shuǐguǒ', tr: 'ākulu al-fākiha', s: 'الْفاكِهَةُ مُفِيدَةٌ لِجِسْمِي', sen: 'Fruit is good for my body.', emoji: '🍎', pic: 'emoji' },
-  early:  { ar: 'أَنامُ مُبَكِّرًا', en: 'I sleep early', zh: '我早睡', py: 'wǒ zǎo shuì', tr: 'anāmu mubakkiran', s: 'أَنامُ مُبَكِّرًا فَيَرْتاحُ جِسْمِي', sen: 'I sleep early, so my body rests.', emoji: '🛌', pic: 'emoji' },
+  wash:   { ar: 'أَغْسِلُ يَدَيَّ', en: 'I wash my hands', zh: '我洗手', py: 'wǒ xǐ shǒu', tr: 'aghsilu yadayya', s: 'أَغْسِلُ يَدَيَّ بِالْماءِ وَالصّابُونِ', sen: 'I wash my hands with water and soap.', emoji: '🧼', pic: 'scene', scene: 'wash' },
+  brush:  { ar: 'أُنَظِّفُ أَسْنانِي', en: 'I brush my teeth', zh: '我刷牙', py: 'wǒ shuā yá', tr: 'unaẓẓifu asnānī', s: 'أُنَظِّفُ أَسْنانِي بِالْفُرْشاةِ', sen: 'I clean my teeth with the brush.', emoji: '🪥', pic: 'scene', scene: 'brush' },
+  water:  { ar: 'أَشْرَبُ الْماءَ', en: 'I drink water', zh: '我喝水', py: 'wǒ hē shuǐ', tr: 'ashrabu al-māʾ', s: 'أَشْرَبُ الْماءَ كُلَّ يَوْمٍ', sen: 'I drink water every day.', emoji: '💧', pic: 'scene', scene: 'water' },
+  fruit:  { ar: 'آكُلُ الْفاكِهَةَ', en: 'I eat fruit', zh: '我吃水果', py: 'wǒ chī shuǐguǒ', tr: 'ākulu al-fākiha', s: 'الْفاكِهَةُ مُفِيدَةٌ لِجِسْمِي', sen: 'Fruit is good for my body.', emoji: '🍎', pic: 'scene', scene: 'fruit' },
+  early:  { ar: 'أَنامُ مُبَكِّرًا', en: 'I sleep early', zh: '我早睡', py: 'wǒ zǎo shuì', tr: 'anāmu mubakkiran', s: 'أَنامُ مُبَكِّرًا فَيَرْتاحُ جِسْمِي', sen: 'I sleep early, so my body rests.', emoji: '🛌', pic: 'scene', scene: 'early' },
 };
 
 /* الأعداد من ١ إلى ١٠ (لعدّ الأصابع): [عربي، إنجليزي، نطق، صيني، بينيين] */
@@ -90,13 +90,13 @@ const COMMANDS = {
   touchBelly:  { b: 'الْمِسْ بَطْنَكَ', g: 'الْمِسِي بَطْنَكِ', en: 'Touch your tummy.', show: 'belly' },
   shrug:       { b: 'حَرِّكْ كَتِفَيْكَ', g: 'حَرِّكِي كَتِفَيْكِ', en: 'Move your shoulders.', show: 'shoulder' },
   stamp:       { b: 'اضْرِبِ الْأَرْضَ بِقَدَمِكَ', g: 'اضْرِبِي الْأَرْضَ بِقَدَمِكِ', en: 'Stamp your foot.', show: 'foot' },
-  walkCmd:     { b: 'امْشِ', g: 'امْشِي', en: 'Walk.', emoji: '🚶' },
-  jumpCmd:     { b: 'اقْفِزْ', g: 'اقْفِزِي', en: 'Jump.', emoji: '⬆️' },
-  clapCmd:     { b: 'صَفِّقْ', g: 'صَفِّقِي', en: 'Clap.', emoji: '👏' },
-  standCmd:    { b: 'قِفْ', g: 'قِفِي', en: 'Stand up.', emoji: '🧍' },
-  sitCmd:      { b: 'اجْلِسْ', g: 'اجْلِسِي', en: 'Sit down.', emoji: '🪑' },
+  walkCmd:     { b: 'امْشِ', g: 'امْشِي', en: 'Walk.', emoji: '🚶', scene: 'walk' },
+  jumpCmd:     { b: 'اقْفِزْ', g: 'اقْفِزِي', en: 'Jump.', emoji: '⬆️', scene: 'jump' },
+  clapCmd:     { b: 'صَفِّقْ', g: 'صَفِّقِي', en: 'Clap.', emoji: '👏', scene: 'clap' },
+  standCmd:    { b: 'قِفْ', g: 'قِفِي', en: 'Stand up.', emoji: '🧍', scene: 'stand' },
+  sitCmd:      { b: 'اجْلِسْ', g: 'اجْلِسِي', en: 'Sit down.', emoji: '🪑', scene: 'sit' },
   handOnChest: { b: 'ضَعْ يَدَكَ عَلَى صَدْرِكَ', g: 'ضَعِي يَدَكِ عَلَى صَدْرِكِ', en: 'Put your hand on your chest.', show: 'chest' },
-  breathe:     { b: 'خُذْ نَفَسًا عَمِيقًا', g: 'خُذِي نَفَسًا عَمِيقًا', en: 'Take a deep breath.', emoji: '🌬️' },
+  breathe:     { b: 'خُذْ نَفَسًا عَمِيقًا', g: 'خُذِي نَفَسًا عَمِيقًا', en: 'Take a deep breath.', emoji: '🌬️', scene: 'breathe' },
 };
 
 /* عبارات عامة تتكرر */
@@ -117,8 +117,8 @@ const PHRASES = {
   orderIt:   { b: 'رَتِّبِ الصُّوَرَ', g: 'رَتِّبِي الصُّوَرَ', en: 'Put the pictures in order.' },
   myWords:   { ar: 'كَلِماتِي', en: 'My words' },
   done:      { b: 'أَنْهَيْتَ الدَّرْسَ', g: 'أَنْهَيْتِ الدَّرْسَ', en: 'You finished the lesson.' },
-  beforeEat: { ar: 'قَبْلَ الْأَكْلِ أَقُولُ: بِسْمِ اللَّهِ', en: 'Before eating I say: Bismillah.' },
-  afterEat:  { ar: 'بَعْدَ الْأَكْلِ أَقُولُ: الْحَمْدُ لِلَّهِ', en: 'After eating I say: Alhamdulillah.' },
+  beforeEat: { ar: 'قَبْلَ الْأَكْلِ أَقُولُ: بِسْمِ اللَّهِ', en: 'Before eating I say: Bismillah.', scene: 'story-m5' },
+  afterEat:  { ar: 'بَعْدَ الْأَكْلِ أَقُولُ: الْحَمْدُ لِلَّهِ', en: 'After eating I say: Alhamdulillah.', scene: 'after-eat' },
   boy:       { ar: 'وَلَدٌ', en: 'boy' },
   girl:      { ar: 'بِنْتٌ', en: 'girl' },
   whoAreYou: { ar: 'وَلَدٌ أَمْ بِنْتٌ؟', en: 'A boy or a girl?' },
@@ -127,18 +127,18 @@ const PHRASES = {
 /* قصص قصيرة: إطارات بصورة وجملة */
 const STORIES = {
   washStory: { title: 'أَغْسِلُ يَدَيَّ', en: 'I wash my hands', frames: [
-    { id: 'w1', e: '🚰', ar: 'أَفْتَحُ الْماءَ', en: 'I turn on the water.' },
-    { id: 'w2', e: '🧼', ar: 'آخُذُ الصّابُونَ', en: 'I take the soap.' },
-    { id: 'w3', e: '👐', ar: 'أَفْرُكُ يَدَيَّ', en: 'I rub my hands.' },
-    { id: 'w4', e: '💦', ar: 'أَغْسِلُ يَدَيَّ بِالْماءِ', en: 'I rinse my hands with water.' },
-    { id: 'w5', e: '🧻', ar: 'أُنَشِّفُ يَدَيَّ', en: 'I dry my hands.' },
+    { id: 'w1', scene: 'story-w1', e: '🚰', ar: 'أَفْتَحُ الْماءَ', en: 'I turn on the water.' },
+    { id: 'w2', scene: 'story-w2', e: '🧼', ar: 'آخُذُ الصّابُونَ', en: 'I take the soap.' },
+    { id: 'w3', scene: 'story-w3', e: '👐', ar: 'أَفْرُكُ يَدَيَّ', en: 'I rub my hands.' },
+    { id: 'w4', scene: 'story-w4', e: '💦', ar: 'أَغْسِلُ يَدَيَّ بِالْماءِ', en: 'I rinse my hands with water.' },
+    { id: 'w5', scene: 'story-w5', e: '🧻', ar: 'أُنَشِّفُ يَدَيَّ', en: 'I dry my hands.' },
   ] },
   morningStory: { title: 'صَباحُ الْخَيْرِ يا جِسْمِي', en: 'Good morning, my body', frames: [
-    { id: 'm1', e: '☀️', ar: 'أَسْتَيْقِظُ وَأَقُولُ: الْحَمْدُ لِلَّهِ', en: 'I wake up and say: Alhamdulillah.' },
-    { id: 'm2', e: '👀', ar: 'أَفْتَحُ عَيْنَيَّ', en: 'I open my eyes.' },
-    { id: 'm3', e: '🙆', ar: 'أَرْفَعُ يَدَيَّ', en: 'I raise my hands.' },
-    { id: 'm4', e: '🚶', ar: 'أَمْشِي إِلَى الْمائِدَةِ', en: 'I walk to the table.' },
-    { id: 'm5', e: '🍎', ar: 'أَقُولُ: بِسْمِ اللَّهِ، وَآكُلُ', en: 'I say Bismillah and eat.' },
+    { id: 'm1', scene: 'story-m1', e: '☀️', ar: 'أَسْتَيْقِظُ وَأَقُولُ: الْحَمْدُ لِلَّهِ', en: 'I wake up and say: Alhamdulillah.' },
+    { id: 'm2', scene: 'story-m2', e: '👀', ar: 'أَفْتَحُ عَيْنَيَّ', en: 'I open my eyes.' },
+    { id: 'm3', scene: 'story-m3', e: '🙆', ar: 'أَرْفَعُ يَدَيَّ', en: 'I raise my hands.' },
+    { id: 'm4', scene: 'story-m4', e: '🚶', ar: 'أَمْشِي إِلَى الْمائِدَةِ', en: 'I walk to the table.' },
+    { id: 'm5', scene: 'story-m5', e: '🍎', ar: 'أَقُولُ: بِسْمِ اللَّهِ، وَآكُلُ', en: 'I say Bismillah and eat.' },
   ] },
 };
 
