@@ -30,9 +30,11 @@ BODY.girl.spots = BODY.boy.spots;
    units: img/n-unit-u1..u6.webp   organs: img/n-organ-<eye|ear|nose|tongue|hand>.webp
    hands: صورة اليدين للعدّ، fingers مواضع الأصابع العشرة [cx, cy, rx, ry] بإحداثيات الصورة. */
 const ART_IMG = {
-  units: false,
-  organs: false,
-  hands: { ready: false, src: 'img/n-hands.webp', w: 1536, h: 1024, fingers: [] },
+  units: true,
+  organs: true,
+  hands: { ready: true, src: 'img/n-hands.webp', w: 1536, h: 1024,
+    fingers: [[112, 445, 50, 70], [232, 365, 46, 105], [361, 330, 44, 130], [495, 365, 48, 105], [625, 540, 72, 45],
+      [911, 540, 72, 45], [1041, 365, 48, 105], [1175, 330, 44, 130], [1304, 365, 46, 105], [1424, 445, 50, 70]] },
 };
 
 /* صور الوجه المولَّدة (1024×1024). مناطق اللمس بإحداثيات الصورة نفسها.
