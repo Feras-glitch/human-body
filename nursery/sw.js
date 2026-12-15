@@ -1,6 +1,6 @@
 /* «أنا وجسمي» — يحفظ ملفات التطبيق على الجهاز ليعمل بلا إنترنت.
    غيّر VERSION عند كل تحديث للملفات ليأخذ الجهاز النسخة الجديدة. */
-const VERSION = 'ana-wa-jismi-5';
+const VERSION = 'ana-wa-jismi-6';
 const CORE = [
   './', 'index.html', 'app.css', 'app.js', 'data.js', 'art.js', 'audio/index.js', 'manifest.webmanifest',
   'fonts/BalooBhaijaan2-Variable.ttf',

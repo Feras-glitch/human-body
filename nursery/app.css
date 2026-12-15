@@ -22,6 +22,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .speaker { background: #fff3c4; }
 .home-btn { width: 58px; height: 58px; font-size: 28px; }
 .home-big { background: #4db6ff; color: #fff; }
+.ico-wrap { display: inline-grid; place-items: center; line-height: 0; vertical-align: middle; }
+.ico { width: 1.15em; height: 1.15em; display: block; }
 .did { background: #2fbf71; color: #fff; font-size: 30px; padding: 14px 34px; border-radius: 40px; }
 .row { display: flex; gap: 22px; justify-content: center; align-items: center; margin-top: auto; padding: 6px 0; }
 
@@ -124,6 +126,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hands-svg { width: min(100%, 760px); height: auto; max-height: 100%; }
 .finger { cursor: pointer; }
 .finger.on rect { fill: #ffd84d; }
+.u-img { width: 1.5em; height: 1.5em; display: block; border-radius: 50%; background: #fff; object-fit: cover; box-shadow: 0 3px 0 rgba(0,0,0,.12); }
+.p-table .u-icon { font-size: 22px; } .p-table .u-icon .u-img { display: inline-block; vertical-align: middle; }
+.organ-img { width: 82%; height: 82%; object-fit: cover; border-radius: 50%; display: block; margin: auto; }
+.pic-emoji:has(.organ-img) { display: grid; place-items: center; }
+.m-item .organ-img, .emo-cell .organ-img { width: 92%; height: 92%; border-radius: 22px; }
+.emo-cell .organ-img { width: 56px; height: 56px; }
+.hands-img .f-badge { fill: #fff; stroke: #ffb84d; stroke-width: 6; opacity: 0; }
+.hands-img .finger.on .f-badge { opacity: 1; }
+.hands-img .finger.on .f-hit { fill-opacity: .28; }
+.hands-img .fnum { font-size: 52px; }
 .fnum { font-size: 30px; font-weight: 800; fill: #c2410c; font-family: 'Baloo Bhaijaan 2', sans-serif; }
 .card.match { gap: 40px; }
 .col { display: flex; flex-direction: column; gap: 12px; justify-content: center; }

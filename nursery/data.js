@@ -26,6 +26,15 @@ BODY.girl.spots = BODY.boy.spots;
 /* صور الوجه المولّدة لنشاط «أين الأنف؟» و«ركّب الوجه» (1024×1024).
    ما دام ready=false يُستعمل الوجه المرسوم بالكود في art.js. عند وصول الصور:
    تُضبط spots لكل صورة، وblankFit = [dx, dy, scale] يطابق الوجه بلا ملامح على الوجه الكامل. */
+/* صور مولَّدة تحل محل الرموز التعبيرية. تُفعَّل كل مجموعة بعد وصول صورها.
+   units: img/n-unit-u1..u6.webp   organs: img/n-organ-<eye|ear|nose|tongue|hand>.webp
+   hands: صورة اليدين للعدّ، fingers مواضع الأصابع العشرة [cx, cy, rx, ry] بإحداثيات الصورة. */
+const ART_IMG = {
+  units: false,
+  organs: false,
+  hands: { ready: false, src: 'img/n-hands.webp', w: 1536, h: 1024, fingers: [] },
+};
+
 /* صور الوجه المولَّدة (1024×1024). مناطق اللمس بإحداثيات الصورة نفسها.
    cut: حدود قطع القطع في لعبة «ركّب الوجه» (العين مع حاجبها).
    blankHas: ما بقي ظاهرًا في الوجه الفارغ فلا يُجعل قطعة (الأذنان موجودتان فيه). */
@@ -276,4 +285,4 @@ function allForeign() {
   return L;
 }
 
-if (typeof module !== 'undefined') module.exports = { BODY, FACE_IMG, WORDS, NUMBERS, COMMANDS, PHRASES, STORIES, SONGS, UNITS, allLines, allForeign };
+if (typeof module !== 'undefined') module.exports = { BODY, FACE_IMG, ART_IMG, WORDS, NUMBERS, COMMANDS, PHRASES, STORIES, SONGS, UNITS, allLines, allForeign };

@@ -134,3 +134,18 @@ test('صور الوجه المولَّدة: الملفات موجودة، ولك
     if ((fi.blankHas || []).includes('ear')) assert.ok(!ps.some(p => p.id === 'ear'), `${g}: الأذن ظاهرة في الوجه الفارغ فلا تكون قطعة`);
   }
 });
+
+test('الصور البديلة للرموز: إن فُعّلت فملفاتها موجودة وفي CORE، ولليدين عشرة أصابع', () => {
+  const A = D.ART_IMG, sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  const need = [];
+  if (A.units) for (const u of D.UNITS) need.push(`img/n-unit-${u.id}.webp`);
+  if (A.organs) for (const o of ['eye', 'ear', 'nose', 'tongue', 'hand']) need.push(`img/n-organ-${o}.webp`);
+  if (A.hands.ready) {
+    need.push(A.hands.src);
+    assert.equal(A.hands.fingers.length, 10, 'لليدين عشرة أصابع');
+    for (const [cx, cy] of A.hands.fingers) assert.ok(cx > 0 && cx < A.hands.w && cy > 0 && cy < A.hands.h, 'إصبع خارج الصورة');
+  }
+  for (const f of need) { assert.ok(fs.existsSync(path.join(root, f)), `صورة ناقصة: ${f}`); assert.ok(sw.includes(`'${f}'`), `ليست في CORE: ${f}`); }
+  const { ART } = require(path.join(root, 'art.js'));
+  for (const k of ['home', 'speaker', 'next', 'again', 'lock', 'thumb']) assert.ok(ART.icon[k].startsWith('<svg'), k);
+});

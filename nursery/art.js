@@ -192,6 +192,22 @@ const ART = {
     };
     return `<svg viewBox="0 0 640 300" class="hands-svg">${hand(160, true)}${hand(480, false)}</svg>`;
   },
+  /* أيقونات الأزرار مرسومة بالكود لتظهر بشكل واحد على كل الأجهزة (بدل الرموز التعبيرية) */
+  icon: {
+    home: `<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 23 24 9l16 14" fill="none" stroke="#3d2416" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 21 24 11l12 10v17a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z" fill="#ffd36e" stroke="#3d2416" stroke-width="3" stroke-linejoin="round"/><path d="M7 24 24 9l17 15" fill="none" stroke="#ff7a59" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="28" width="8" height="13" rx="3" fill="#a0673f" stroke="#3d2416" stroke-width="2.5"/></svg>`,
+    speaker: `<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19h7l10-8v26l-10-8H8z" fill="#4db6ff" stroke="#3d2416" stroke-width="3" stroke-linejoin="round"/><path d="M31 18a9 9 0 0 1 0 12M35.5 13a15 15 0 0 1 0 22" fill="none" stroke="#3d2416" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+    next: `<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 10 15 24l15 14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    again: `<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M37 25a13 13 0 1 1-4.5-10.2" fill="none" stroke="#2fbf71" stroke-width="5.5" stroke-linecap="round"/><path d="M36 8v10h-10" fill="none" stroke="#2fbf71" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    lock: `<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 22v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#8d8d8d" stroke-width="4.5"/><rect x="10" y="21" width="28" height="21" rx="5" fill="#ffc83d" stroke="#3d2416" stroke-width="3"/><circle cx="24" cy="30" r="3" fill="#3d2416"/><path d="M24 31v5" stroke="#3d2416" stroke-width="3" stroke-linecap="round"/></svg>`,
+    thumb: `<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="21" width="9" height="20" rx="3" fill="#fff" stroke="#3d2416" stroke-width="3"/><path d="M15 23l7-12c1.5-2.6 5.5-1.6 5.5 1.5V20h9a4 4 0 0 1 3.9 4.9l-2.6 12A5 5 0 0 1 32.9 41H15z" fill="#f1b78c" stroke="#3d2416" stroke-width="3" stroke-linejoin="round"/></svg>`,
+  },
+  /* اليدان من الصورة المولَّدة: كل إصبع منطقة لمس يظهر فوقها رقمه */
+  handsImg(hi) {
+    const fingers = hi.fingers.map(([cx, cy, rx, ry], i) => `<g class="finger" data-f="${i}">
+      <ellipse class="f-hit" cx="${cx}" cy="${cy}" rx="${Math.max(rx, 34)}" ry="${Math.max(ry, 60)}" fill="#ffd84d" fill-opacity="0"/>
+      <circle class="f-badge" cx="${cx}" cy="${cy - ry - 26}" r="34"/><text class="fnum" x="${cx}" y="${cy - ry - 14}" text-anchor="middle"></text></g>`).join('');
+    return `<svg viewBox="0 0 ${hi.w} ${hi.h}" class="hands-svg hands-img"><image href="${hi.src}" width="${hi.w}" height="${hi.h}"/>${fingers}</svg>`;
+  },
   /* صور الأعضاء الحسية للاختيار والمطابقة */
   organEmoji: { eye: '👁️', ear: '👂', nose: '👃', tongue: '👅', hand: '✋' },
 };

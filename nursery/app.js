@@ -216,16 +216,20 @@ function wordPicture(k, opts = {}) {
   if (w.pic === 'face' || w.pic === 'body' || w.pic === 'back') { const f = figure(w.pic, { mark: opts.mark === false ? null : k }); if (opts.both !== false && w.two) { /* كل المواضع معلَّمة أصلاً */ } return f.el; }
   if (w.pic === 'img') return h('div', { class: 'pic pic-img' }, h('img', { src: w.img, alt: '' }));
   if (w.scene) return scenePic(w.scene, w.emoji);
-  if (w.organ) return h('div', { class: 'pic pic-emoji' }, h('span', { class: 'emo' }, ART.organEmoji[w.organ]), h('span', { class: 'emo small' }, w.emoji));
+  if (w.organ) return h('div', { class: 'pic pic-emoji' }, organPic(w.organ), h('span', { class: 'emo small' }, w.emoji));
   return h('div', { class: 'pic pic-emoji' }, h('span', { class: 'emo' }, w.emoji));
 }
 
 /* ================= الهيكل العام للشاشة ================= */
 const app = () => $('#app');
 function screen(cls, ...kids) { Audio_.stop(); const s = h('main', { class: 'screen ' + (cls || '') }, ...kids); app().replaceChildren(s); return s; }
+const ico = k => h('span', { class: 'ico-wrap', html: ART.icon[k] });
+/* رمز الوحدة وصورة العضو: الصورة المولَّدة إن وصلت، وإلا الرمز التعبيري */
+const unitIcon = u => ART_IMG.units ? h('img', { class: 'u-img', src: `img/n-unit-${u.id}.webp`, alt: '', draggable: 'false' }) : u.icon;
+const organPic = (organ, cls = 'emo') => ART_IMG.organs ? h('img', { class: 'organ-img', src: `img/n-organ-${organ}.webp`, alt: '', draggable: 'false' }) : h('span', { class: cls }, ART.organEmoji[organ]);
 function btn(label, onclick, cls = '', extra = {}) { return h('button', Object.assign({ class: 'btn ' + cls, onclick, type: 'button' }, extra), label); }
-const speakerBtn = fn => btn('🔊', fn, 'round speaker', { 'aria-label': 'استمع' });
-const nextBtn = fn => btn('◀', () => { Sfx.pop(); fn(); }, 'round next', { 'aria-label': 'التالي' });
+const speakerBtn = fn => btn(ico('speaker'), fn, 'round speaker', { 'aria-label': 'استمع' });
+const nextBtn = fn => btn(ico('next'), () => { Sfx.pop(); fn(); }, 'round next', { 'aria-label': 'التالي' });
 function lineText(id, cls = '') { const real = lid(id); return h('div', { class: 'line ' + cls, 'data-line': real, onclick: () => Audio_.play(real) }, say(real)); }
 function celebrate(host = document.body) {
   Sfx.yay();
@@ -238,7 +242,7 @@ function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.class
 /* زر الاستماع لكلمة بلغة ما؛ زر الإنجليزية أو الصينية يختفي إن لم يكن تسجيل ولا صوت جهاز لتلك اللغة */
 function langBtn(id) {
   const lang = langOf(id);
-  const b = btn('🔊', () => Audio_.play(id), `mini mw-say say-${lang}`, { 'aria-label': { ar: 'استمع', en: 'Listen', zh: '听' }[lang] });
+  const b = btn(ico('speaker'), () => Audio_.play(id), `mini mw-say say-${lang}`, { 'aria-label': { ar: 'استمع', en: 'Listen', zh: '听' }[lang] });
   if (lang !== 'ar') {
     b.hidden = true;
     const check = () => Audio_.source(id).then(src => { b.hidden = !src; return !!src; });
@@ -285,7 +289,7 @@ function viewHome() {
     const n = (S.units[u.id] || {}).done || 0;
     const stars = '★'.repeat(Math.min(3, n)) + '☆'.repeat(Math.max(0, 3 - n));
     grid.append(h('button', { class: 'unit-tile', style: `--c:${u.color}`, type: 'button', onclick: () => runUnit(u) },
-      h('span', { class: 'u-num' }, AR_DIGITS(i + 1)), h('span', { class: 'u-icon' }, u.icon), h('span', { class: 'u-title', 'data-line': `u.${u.id}` }, u.title),
+      h('span', { class: 'u-num' }, AR_DIGITS(i + 1)), h('span', { class: 'u-icon' }, unitIcon(u)), h('span', { class: 'u-title', 'data-line': `u.${u.id}` }, u.title),
       h('span', { class: 'u-stars', 'aria-label': `${n}` }, stars)));
   });
   screen('home',
@@ -298,7 +302,7 @@ function viewHome() {
 /* زر ولي الأمر: يُضغط ضغطاً متواصلاً ثانيتين حتى لا يفتحه الطفل */
 function parentGate() {
   let t = null;
-  const b = h('button', { class: 'gate', type: 'button', 'aria-label': 'ولي الأمر' }, h('span', {}, '🔒'), h('small', {}, 'ولي الأمر · Parents (اضغط مطوّلاً · hold)'));
+  const b = h('button', { class: 'gate', type: 'button', 'aria-label': 'ولي الأمر' }, ico('lock'), h('small', {}, 'ولي الأمر · Parents (اضغط مطوّلاً · hold)'));
   const start = e => { e.preventDefault(); b.classList.add('holding'); t = setTimeout(() => { b.classList.remove('holding'); viewParent(); }, 2000); };
   const end = () => { b.classList.remove('holding'); clearTimeout(t); };
   b.addEventListener('pointerdown', start); ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, end));
@@ -314,7 +318,7 @@ function runUnit(u) {
     const step = steps[i];
     const dots = h('div', { class: 'dots' }, steps.map((_, j) => h('i', { class: j < i ? 'on' : j === i ? 'now' : '' })));
     const stage = h('section', { class: 'stage' });
-    screen(`unit t-${step.t}`, h('nav', { class: 'top', style: `--c:${u.color}` }, btn('🏠', viewHome, 'round home-btn', { 'aria-label': 'الرئيسية' }), dots, h('span', { class: 'u-badge' }, u.icon)), stage);
+    screen(`unit t-${step.t}`, h('nav', { class: 'top', style: `--c:${u.color}` }, btn(ico('home'), viewHome, 'round home-btn', { 'aria-label': 'الرئيسية' }), dots, h('span', { class: 'u-badge' }, unitIcon(u))), stage);
     STEPS[step.t](stage, step, () => { i++; if (i < steps.length) show(); }, u);
   };
   show();
@@ -323,7 +327,7 @@ function runUnit(u) {
 /* ---------- الخطوات ---------- */
 const STEPS = {
   bism(stage, _s, next, u) {
-    stage.append(h('div', { class: 'big-icon' }, u.icon), h('h2', { class: 'u-name', 'data-line': `u.${u.id}` }, u.title),
+    stage.append(h('div', { class: 'big-icon' }, unitIcon(u)), h('h2', { class: 'u-name', 'data-line': `u.${u.id}` }, u.title),
       h('div', { class: 'bism' }, lineText('p.bismillah', 'huge')),
       h('div', { class: 'row' }, nextBtn(async () => { await Audio_.seq('p.bismillah', `u.${u.id}`); next(); })));
   },
@@ -331,7 +335,7 @@ const STEPS = {
   end(stage, _s, _next, u) {
     const rec = S.units[u.id] = S.units[u.id] || { done: 0 }; rec.done++; rec.last = Date.now(); save();
     stage.append(h('img', { class: 'mascot', src: 'img/lammah-2.webp', alt: '' }), lineText('p.hamd', 'huge'), lineText('p.good', 'big'),
-      h('div', { class: 'row' }, btn('🏠', viewHome, 'round home-big', { 'aria-label': 'الرئيسية' }), btn('↻', () => runUnit(u), 'round', { 'aria-label': 'أعد' })));
+      h('div', { class: 'row' }, btn(ico('home'), viewHome, 'round home-big', { 'aria-label': 'الرئيسية' }), btn(ico('again'), () => runUnit(u), 'round', { 'aria-label': 'أعد' })));
     celebrate(stage);
     Audio_.seq('p.hamd', 'p.good', 'p.done');
   },
@@ -407,7 +411,7 @@ const STEPS = {
       const grid = h('div', { class: 'choices' });
       for (const o of opts) {
         const ow = WORDS[o];
-        const face = step.mode === 'organ' ? h('div', { class: 'pic pic-emoji' }, h('span', { class: 'emo' }, ART.organEmoji[ow.organ])) : wordPicture(o, { mark: true });
+        const face = step.mode === 'organ' ? h('div', { class: 'pic pic-emoji' }, organPic(ow.organ)) : wordPicture(o, { mark: true });
         const c = h('button', { class: 'choice', type: 'button' }, face);
         c.addEventListener('click', async () => {
           if (busy) return;
@@ -433,7 +437,7 @@ const STEPS = {
       if (c.show) { const w = WORDS[c.show]; const kind = w ? w.pic : 'body'; pic = figure(kind === 'face' ? 'face' : 'body', { mark: c.show }).el; }
       else if (c.scene) pic = scenePic(c.scene, c.emoji, 'pop-in');
       else pic = h('div', { class: 'pic pic-emoji' }, h('span', { class: 'emo bounce' }, c.emoji));
-      const did = btn('فَعَلْتُ! 👍', async () => { celebrate(stage); await Audio_.play('p.good'); j++; j < step.c.length ? one() : next(); }, 'did');
+      const did = btn(['فَعَلْتُ! ', ico('thumb')], async () => { celebrate(stage); await Audio_.play('p.good'); j++; j < step.c.length ? one() : next(); }, 'did');
       stage.replaceChildren(h('div', { class: 'card tpr' }, pic, h('div', { class: 'words' }, lineText(`c.${key}`, 'word'))),
         h('div', { class: 'row' }, speakerBtn(() => Audio_.play(`c.${key}`)), did));
       Audio_.play(`c.${key}`);
@@ -482,7 +486,7 @@ const STEPS = {
   },
 
   count(stage, _s, next) {
-    const box = h('div', { class: 'card count', html: ART.hands() });
+    const hi = ART_IMG.hands, box = h('div', { class: 'card count', html: hi.ready ? ART.handsImg(hi) : ART.hands() });
     let n = 0;
     $$('.finger', box).forEach(f => f.addEventListener('click', async () => {
       if (f.classList.contains('on')) return;
@@ -500,7 +504,7 @@ const STEPS = {
     let sel = null, made = 0;
     const left = h('div', { class: 'col' }), right = h('div', { class: 'col' });
     const objs = step.w.map(k => h('button', { class: 'm-item m-obj', type: 'button', 'data-k': k }, WORDS[k].obj ? imgOr(objSrc(WORDS[k].obj), WORDS[k].emoji) : h('span', { class: 'emo' }, WORDS[k].emoji)));
-    const orgs = shuffle(step.w).map(k => h('button', { class: 'm-item', type: 'button', 'data-k': k }, h('span', { class: 'emo' }, ART.organEmoji[WORDS[k].organ])));
+    const orgs = shuffle(step.w).map(k => h('button', { class: 'm-item', type: 'button', 'data-k': k }, organPic(WORDS[k].organ)));
     objs.forEach(o => { right.append(o); o.addEventListener('click', () => { if (o.disabled) return; objs.forEach(x => x.classList.remove('sel')); o.classList.add('sel'); sel = o; Audio_.play(`w.${o.dataset.k}`); }); });
     orgs.forEach(o => { left.append(o); o.addEventListener('click', async () => {
       if (o.disabled) return;
@@ -634,7 +638,7 @@ function viewParent(tab = 'progress') {
   const tabs = [['progress', 'التقدّم', 'Progress'], ['words', 'الكلمات', 'Words'], ['studio', 'التسجيل', 'Recording'], ['guide', 'الدليل', 'Guide'], ['settings', 'الإعدادات', 'Settings']];
   const body = h('div', { class: 'p-body' });
   const s = screen('parent',
-    h('header', { class: 'p-head' }, btn('🏠', () => { Studio.close(); viewHome(); }, 'round home-btn', { 'aria-label': 'رجوع' }),
+    h('header', { class: 'p-head' }, btn(ico('home'), () => { Studio.close(); viewHome(); }, 'round home-btn', { 'aria-label': 'رجوع' }),
       h('h1', {}, 'ولي الأمر ', h('small', {}, 'Parents')),
       h('nav', { class: 'p-tabs' }, tabs.map(([id, ar, en]) => btn([ar, h('small', {}, en)], () => { Studio.close(); viewParent(id); }, id === tab ? 'on' : '')))),
     body);
@@ -655,7 +659,7 @@ const PARENT = {
       const heard = ws.filter(k => (S.words[k] || {}).heard > 0).length;
       const done = (S.units[u.id] || {}).done || 0;
       body.append(h('div', { class: 'p-unit' },
-        h('div', { class: 'p-u-head' }, h('span', { class: 'u-icon' }, u.icon), h('b', {}, u.title), h('small', {}, u.en),
+        h('div', { class: 'p-u-head' }, h('span', { class: 'u-icon' }, unitIcon(u)), h('b', {}, u.title), h('small', {}, u.en),
           h('span', { class: 'p-badge' }, `أُنجزت ${AR_DIGITS(done)} · done ${done}×`)),
         h('div', { class: 'p-bars' },
           bar('سمعها · heard', heard, ws.length), bar('عرفها · recognized', known, ws.length)),
@@ -669,11 +673,11 @@ const PARENT = {
     const t = h('table', { class: 'p-table' }, h('thead', {}, h('tr', {}, cols.map(x => h('th', {}, x)))));
     const tb = h('tbody'); t.append(tb);
     for (const u of UNITS) {
-      tb.append(h('tr', { class: 'grp' }, h('td', { colspan: cols.length }, `${u.icon} ${u.title} — ${u.en}`)));
+      tb.append(h('tr', { class: 'grp' }, h('td', { colspan: cols.length }, h('span', { class: 'u-icon' }, unitIcon(u)), ` ${u.title} — ${u.en}`)));
       for (const k of unitWords(u)) {
         const w = WORDS[k];
-        tb.append(h('tr', {}, h('td', { class: 'emo-cell' }, w.scene ? imgOr(sceneSrc(w.scene), w.emoji) : (w.emoji || (w.organ ? ART.organEmoji[w.organ] : '•'))), h('td', { class: 'ar' }, w.ar), h('td', { class: 'tr' }, w.tr), showEn() ? h('td', {}, w.en) : '', showZh() ? h('td', { class: 'zh' }, w.zh) : '', showZh() ? h('td', { class: 'py' }, w.py) : '',
-          h('td', { class: 'small' }, h('span', { class: 'ar' }, w.s), h('br'), w.sen), h('td', {}, btn('🔊', () => Audio_.seq(`w.${k}`, `s.${k}`), 'mini'))));
+        tb.append(h('tr', {}, h('td', { class: 'emo-cell' }, w.scene ? imgOr(sceneSrc(w.scene), w.emoji) : (w.organ ? organPic(w.organ) : (w.emoji || '•'))), h('td', { class: 'ar' }, w.ar), h('td', { class: 'tr' }, w.tr), showEn() ? h('td', {}, w.en) : '', showZh() ? h('td', { class: 'zh' }, w.zh) : '', showZh() ? h('td', { class: 'py' }, w.py) : '',
+          h('td', { class: 'small' }, h('span', { class: 'ar' }, w.s), h('br'), w.sen), h('td', {}, btn(ico('speaker'), () => Audio_.seq(`w.${k}`, `s.${k}`), 'mini'))));
       }
     }
     body.append(t);
