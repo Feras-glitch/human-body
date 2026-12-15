@@ -67,9 +67,11 @@ const DB = {
 };
 
 const Audio_ = {
-  el: null, token: 0, url: null,
+  el: null, token: 0, url: null, fin: null,
   stop() {
     this.token++;
+    /* يُنهي انتظار الصوت الموقوف فورًا، وإلا بقي معلقًا حتى ٢٠ ثانية ثم أكمل الدرس في الخلفية */
+    if (this.fin) { const f = this.fin; this.fin = null; f(); }
     if (this.el) { this.el.onended = this.el.onerror = null; this.el.pause(); this.el = null; }
     if (this.url) { URL.revokeObjectURL(this.url); this.url = null; }
     try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch { }
@@ -98,11 +100,11 @@ const Audio_ = {
   },
   playEl(src, my) {
     return new Promise(res => {
-      const a = new Audio(src); this.el = a;
+      const a = new Audio(src); this.el = a; this.fin = res;
       a.onended = a.onerror = () => res();
       a.play().catch(() => res());
       setTimeout(res, 20000);
-    }).then(() => { if (this.el && my === this.token) this.el = null; });
+    }).then(() => { if (my === this.token) { this.fin = null; if (this.el) this.el = null; } });
   },
   speak(text, my, lang = 'ar') {
     return new Promise(res => {
@@ -319,7 +321,8 @@ function runUnit(u) {
     const dots = h('div', { class: 'dots' }, steps.map((_, j) => h('i', { class: j < i ? 'on' : j === i ? 'now' : '' })));
     const stage = h('section', { class: 'stage' });
     screen(`unit t-${step.t}`, h('nav', { class: 'top', style: `--c:${u.color}` }, btn(ico('home'), viewHome, 'round home-btn', { 'aria-label': 'الرئيسية' }), dots, h('span', { class: 'u-badge' }, unitIcon(u))), stage);
-    STEPS[step.t](stage, step, () => { i++; if (i < steps.length) show(); }, u);
+    /* إن خرج الطفل إلى الرئيسية أثناء صوت أو احتفال فلا يُعاد إلى الدرس */
+    STEPS[step.t](stage, step, () => { if (!stage.isConnected) return; i++; if (i < steps.length) show(); }, u);
   };
   show();
 }
@@ -383,7 +386,7 @@ const STEPS = {
         const pt = f.point(ev);
         if (f.inside(k, pt)) {
           busy = true; f.clear(); f.mark(k, 'ok'); markTry(k, wrong === 0); celebrate(f.el);
-          await Audio_.seq(`p.good`, `w.${k}`);
+          await Audio_.seq(`p.good`, `w.${k}`); if (!stage.isConnected) return;
           j++; j < list.length ? one() : next();
         } else {
           wrong++; Sfx.oops(); shake(f.el);
@@ -417,8 +420,8 @@ const STEPS = {
           if (busy) return;
           if (o === k) {
             busy = true; c.classList.add('ok'); markTry(k, wrong === 0); celebrate(c);
-            await Audio_.seq('p.good', `s.${k}`); j++; j < list.length ? one() : next();
-          } else { wrong++; Sfx.oops(); shake(c); c.classList.add('no'); await Audio_.seq('p.again'); prompt(); }
+            await Audio_.seq('p.good', `s.${k}`); if (!stage.isConnected) return; j++; j < list.length ? one() : next();
+          } else { wrong++; Sfx.oops(); shake(c); c.classList.add('no'); if (await Audio_.seq('p.again') && !busy && stage.isConnected) prompt(); }
         });
         grid.append(c);
       }
@@ -437,7 +440,7 @@ const STEPS = {
       if (c.show) { const w = WORDS[c.show]; const kind = w ? w.pic : 'body'; pic = figure(kind === 'face' ? 'face' : 'body', { mark: c.show }).el; }
       else if (c.scene) pic = scenePic(c.scene, c.emoji, 'pop-in');
       else pic = h('div', { class: 'pic pic-emoji' }, h('span', { class: 'emo bounce' }, c.emoji));
-      const did = btn(['فَعَلْتُ! ', ico('thumb')], async () => { celebrate(stage); await Audio_.play('p.good'); j++; j < step.c.length ? one() : next(); }, 'did');
+      const did = btn(['فَعَلْتُ! ', ico('thumb')], async () => { celebrate(stage); await Audio_.play('p.good'); if (!stage.isConnected) return; j++; j < step.c.length ? one() : next(); }, 'did');
       stage.replaceChildren(h('div', { class: 'card tpr' }, pic, h('div', { class: 'words' }, lineText(`c.${key}`, 'word'))),
         h('div', { class: 'row' }, speakerBtn(() => Audio_.play(`c.${key}`)), did));
       Audio_.play(`c.${key}`);
@@ -723,10 +726,23 @@ function bar(label, n, of) { return h('div', { class: 'p-bar' }, h('span', {}, l
 
 /* ================= استوديو التسجيل ================= */
 const Studio = {
-  stream: null, rec: null, chunks: [], recId: null,
-  close() { try { if (this.rec && this.rec.state !== 'inactive') this.rec.stop(); } catch { } if (this.stream) this.stream.getTracks().forEach(t => t.stop()); this.stream = null; this.rec = null; this.recId = null; },
+  /* take: التسجيل الجاري الآن (واحد فقط في كل وقت). يُفتح الميكروفون لكل تسجيل ويُغلق بعده،
+     فلا يبقى مسار ميت يمنع التسجيلات التالية، ولا يبقى الجهاز في وضع المكالمة فيخفت صوت ▶ */
+  stream: null, take: null, busy: false, timer: null, MAX: 20,
+  release() { if (this.stream) this.stream.getTracks().forEach(t => { try { t.stop(); } catch { } }); this.stream = null; },
+  /* الخروج من الاستوديو: يُلغى التسجيل الجاري ولا يُحفظ */
+  close() { this.stopTake(false, false); this.release(); },
   mime() { const c = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg']; return (window.MediaRecorder && c.find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m))) || ''; },
   lang: 'ar', missing: false,
+  rowOf(body, id) { return [...body.querySelectorAll('.s-row')].find(r => r.dataset.id === id) || null; },
+  /* رسالة ظاهرة في صف العبارة بدل الفشل الصامت */
+  say(body, id, msg) {
+    const row = this.rowOf(body, id); if (!row) { alert(msg); return; }
+    const old = $('.s-err', row); if (old) old.remove();
+    $('.s-text', row).append(h('small', { class: 's-err', role: 'alert' }, msg));
+  },
+  /* الانتقال داخل الاستوديو (لغة، مجموعة، تصفية) يحفظ التسجيل الجاري أولاً */
+  async go(fn) { if (this.busy) return; this.busy = true; try { await this.stopTake(true, false); } finally { this.busy = false; } fn(); },
   /* كل لغة لها قائمتها: العربية كل العبارات، والإنجليزية والصينية كلمات صفحة «كلماتي» */
   linesOf(lang) {
     if (lang === 'ar') return allLines().map(l => ({ id: l.id, text: l.ar, sub: l.en, group: l.group }));
@@ -739,14 +755,14 @@ const Studio = {
     const clips = Object.fromEntries((await DB.all()).map(c => [c.id, c]));
     const ok = all.filter(l => clips[l.id] && clips[l.id].text === l.text).length;
     const list = h('div', { class: 's-list' });
-    const sel = h('select', { onchange: () => { body.replaceChildren(); this.render(body, sel.value); } }, groups.map(g => h('option', { value: g, selected: g === group }, g)));
+    const sel = h('select', { onchange: () => this.go(() => { body.replaceChildren(); this.render(body, sel.value); }) }, groups.map(g => h('option', { value: g, selected: g === group }, g)));
     /* لكل لغة عدد ما لم يُسجَّل بعد، حتى يُكمَل الناقص (والعربية أولاً لأن صوت الجهاز العربي يخطئ في التشكيل) */
     const left = v => this.linesOf(v).filter(l => !(clips[l.id] && clips[l.id].text === l.text)).length;
     const langs = h('div', { class: 'row s-langs' }, [['ar', 'العربية'], ['en', 'English'], ['zh', '中文']].map(([v, l]) => {
       const n = left(v);
-      return btn([l, h('small', {}, n ? `ناقص ${AR_DIGITS(n)} · ${n} left` : 'اكتمل ✓ · complete')], () => { this.close(); this.render(body, 'الكل', v); }, v === lang ? 'on' : '');
+      return btn([l, h('small', {}, n ? `ناقص ${AR_DIGITS(n)} · ${n} left` : 'اكتمل ✓ · complete')], () => this.go(() => this.render(body, 'الكل', v)), v === lang ? 'on' : '');
     }));
-    const missBtn = btn(this.missing ? '✓ ما لم يُسجَّل فقط · Not recorded only' : 'ما لم يُسجَّل فقط · Not recorded only', () => { this.missing = !this.missing; this.render(body, group); }, 'mini' + (this.missing ? ' on' : ''));
+    const missBtn = btn(this.missing ? '✓ ما لم يُسجَّل فقط · Not recorded only' : 'ما لم يُسجَّل فقط · Not recorded only', () => this.go(() => { this.missing = !this.missing; this.render(body, group); }), 'mini' + (this.missing ? ' on' : ''));
     const note = lang === 'ar'
       ? 'اقرأ النص بصوت واضح وبطيء وبالتشكيل كما هو. اضغط ⏺ للتسجيل ثم ⏹. Read slowly and clearly, exactly as written. Press ⏺ to record, ⏹ to stop.'
       : 'سجّل نطق الكلمة بهذه اللغة لصفحة «كلماتي». إن لم يوجد تسجيل استُعمل صوت الجهاز لهذه اللغة. Record each word in this language for the “My words” page. Without a recording, the device voice for this language is used.';
@@ -759,40 +775,92 @@ const Studio = {
         h('label', { class: 'btn mini' }, '⬆️ استيراد · Import', h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: e => this.import(e.target.files[0], body) }))),
       h('p', { class: 'p-note' }, note),
       list);
-    if (!this.mime() && !window.MediaRecorder) list.append(h('p', { class: 'warn' }, 'هذا المتصفح لا يسجّل الصوت. This browser cannot record audio.'));
+    if (!window.MediaRecorder || !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) list.append(h('p', { class: 'warn' }, 'هذا المتصفح لا يسجّل الصوت. This browser cannot record audio.'));
     for (const l of all.filter(l => group === 'الكل' || l.group === group)) {
       const c = clips[l.id]; const state = !c ? 'none' : c.text === l.text ? 'ok' : 'stale';
       if (this.missing && state === 'ok') continue;
       const badge = { none: '○', ok: '✓', stale: '⚠️' }[state];
-      const row = h('div', { class: `s-row ${state}` },
+      const row = h('div', { class: `s-row ${state}`, 'data-id': l.id },
         h('span', { class: 's-badge', title: state === 'stale' ? 'النص تغيّر بعد التسجيل · text changed' : '' }, badge),
         h('div', { class: 's-text' }, h('div', lang === 'ar' ? { class: 'ar' } : { class: 'fl', lang, dir: 'ltr' }, l.text), h('small', {}, l.sub)),
-        btn('⏺', () => this.toggle(l, row, body, group), 'mini rec'),
+        btn('⏺', () => this.toggle(l, body, group), 'mini rec', { 'aria-label': 'تسجيل · Record' }),
         btn('▶', () => Audio_.play(l.id), 'mini'),
-        c ? btn('🗑', async () => { await DB.del(l.id); this.render(body, group); }, 'mini') : '');
+        c ? btn('🗑', async () => { if (!confirm('حذف هذا التسجيل؟ Delete this recording?')) return; try { await DB.del(l.id); } catch { } this.render(body, group); }, 'mini', { 'aria-label': 'حذف · Delete' }) : '');
       list.append(row);
     }
+    /* إن أُعيد رسم القائمة أثناء التسجيل يبقى الصف الجاري ظاهرًا كما هو */
+    if (this.take) this.mark(body);
     if (!list.querySelector('.s-row')) list.append(h('p', { class: 'p-note' }, 'سُجِّل كل ما في هذه القائمة. Everything in this list is recorded.'));
   },
-  async toggle(line, row, body, group) {
-    const b = $('.rec', row);
-    if (this.rec && this.rec.state === 'recording') {
-      if (this.recId !== line.id) return; this.rec.stop(); return;
-    }
-    try { this.stream = this.stream || await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
-    catch { alert('لم يُسمح باستعمال الميكروفون. Microphone permission was denied.'); return; }
+  /* يُظهر الصف الذي يُسجَّل الآن: ⏹ وعدّاد الثواني */
+  mark(body) {
+    const t = this.take; if (!t) return;
+    const row = this.rowOf(body, t.id); if (!row) return;
+    row.classList.add('recording'); $('.rec', row).textContent = '⏹';
+    let tm = $('.s-timer', row); if (!tm) { tm = h('small', { class: 's-timer' }); $('.s-text', row).append(tm); }
+    const s = Math.floor((Date.now() - t.at) / 1000);
+    tm.textContent = `⏺ ${AR_DIGITS(s)} / ${AR_DIGITS(this.MAX)} ث · ${s}s`;
+  },
+  /* الضغط على ⏺: إن كان صف آخر يُسجَّل حُفظ تسجيله أولاً ثم بدأ هذا الصف؛ والضغط على الصف نفسه يوقفه */
+  async toggle(line, body, group) {
+    if (this.busy) return;
+    this.busy = true;
+    try {
+      const t = this.take;
+      if (t) { await this.stopTake(true, true); if (t.id === line.id) return; }
+      try { await this.startTake(line, body, group); }
+      catch (e) {
+        this.take = null; this.release();
+        const denied = e && /NotAllowed|Permission|Security/i.test(e.name || '');
+        const nomic = e && /NotFound|NotReadable|Overconstrained|Abort/i.test(e.name || '');
+        this.say(body, line.id, denied ? 'لم يُسمح باستعمال الميكروفون. اسمح به من إعدادات الجهاز ثم أعد المحاولة. Microphone permission was denied.'
+          : nomic ? 'الميكروفون مشغول أو غير موجود. أغلق التطبيقات الأخرى التي تستعمله ثم أعد المحاولة. The microphone is busy or missing.'
+          : 'تعذّر بدء التسجيل. أعد المحاولة. Recording could not start, please try again.');
+      }
+    } finally { this.busy = false; }
+  },
+  async startTake(line, body, group) {
+    if (!window.MediaRecorder || !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) { const e = new Error('unsupported'); e.name = 'NotSupportedError'; throw e; }
     Audio_.stop();
-    const type = this.mime();
-    this.rec = new MediaRecorder(this.stream, type ? { mimeType: type } : undefined);
-    this.chunks = []; this.recId = line.id;
-    this.rec.ondataavailable = e => e.data.size && this.chunks.push(e.data);
-    this.rec.onstop = async () => {
-      const blob = new Blob(this.chunks, { type: this.rec.mimeType || type || 'audio/webm' });
-      this.recId = null; row.classList.remove('recording'); b.textContent = '⏺';
-      if (blob.size > 800) { await DB.put({ id: line.id, blob, text: line.text, type: blob.type, at: Date.now() }); }
-      this.render(body, group);
+    const open = async () => {
+      this.release();
+      this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } });
+      if (!this.stream.getAudioTracks().some(t => t.readyState === 'live')) { const e = new Error('no live track'); e.name = 'NotReadableError'; throw e; }
+      const type = this.mime();
+      let rec; try { rec = new MediaRecorder(this.stream, type ? { mimeType: type } : undefined); } catch { rec = new MediaRecorder(this.stream); }
+      rec.start();
+      return { rec, type };
     };
-    this.rec.start(); row.classList.add('recording'); b.textContent = '⏹';
+    /* محاولة ثانية بميكروفون جديد إن فشلت الأولى لسبب غير المنع */
+    let r; try { r = await open(); } catch (e) { if (/NotAllowed|Permission|Security|NotSupported/i.test(e.name || '')) throw e; r = await open(); }
+    const t = { id: line.id, text: line.text, body, group, rec: r.rec, type: r.type, chunks: [], at: Date.now() };
+    t.rec.ondataavailable = e => { if (e.data && e.data.size) t.chunks.push(e.data); };
+    t.done = new Promise(res => { t.rec.onstop = res; t.rec.onerror = res; });
+    this.take = t; this.mark(body);
+    clearInterval(this.timer);
+    this.timer = setInterval(() => {
+      if (this.take !== t) return;
+      if (Date.now() - t.at >= this.MAX * 1000) { if (!this.busy) { this.busy = true; this.stopTake(true, true).finally(() => { this.busy = false; }); } }
+      else this.mark(t.body);
+    }, 500);
+  },
+  /* يوقف التسجيل الجاري، ويحفظه إن طُلب، ثم يطلق الميكروفون */
+  async stopTake(save, rerender) {
+    const t = this.take; if (!t) return;
+    this.take = null; clearInterval(this.timer); this.timer = null;
+    try { if (t.rec.state !== 'inactive') t.rec.stop(); } catch { }
+    await Promise.race([t.done, new Promise(r => setTimeout(r, 4000))]);
+    this.release();
+    if (!save) return;
+    const blob = new Blob(t.chunks, { type: (t.rec.mimeType || t.type || 'audio/webm').split(';')[0] });
+    let msg = '';
+    if (blob.size < 800) msg = 'لم يُلتقط صوت. سجّل مرة أخرى وتكلّم قرب الميكروفون. No sound was captured, please record again.';
+    else {
+      try { await DB.put({ id: t.id, blob, text: t.text, type: blob.type, at: Date.now() }); }
+      catch { msg = 'تعذّر حفظ التسجيل في الجهاز. قد تكون المساحة ممتلئة. The recording could not be saved.'; }
+    }
+    if (rerender) await this.render(t.body, t.group);
+    if (msg) this.say(t.body, t.id, msg);
   },
   async export() {
     const clips = await DB.all(); const out = { app: 'ana-wa-jismi', version: 1, at: new Date().toISOString(), clips: {} };
@@ -803,13 +871,15 @@ const Studio = {
   async import(file, body) {
     if (!file) return;
     try {
-      const j = JSON.parse(await file.text()); let n = 0;
+      const j = JSON.parse(await readText(file)); let n = 0;
       for (const [id, c] of Object.entries(j.clips || {})) { if (clipText(id) == null || typeof c.data !== 'string') continue; await DB.put({ id, text: String(c.text || ''), type: String(c.type || ''), blob: b64ToBlob(c.data, c.type), at: Date.now() }); n++; }
       alert(`استُورد ${n} تسجيلاً. Imported ${n} recordings.`);
     } catch { alert('الملف غير صالح. Invalid file.'); }
     this.render(body);
   },
 };
+/* قراءة ملف نصي، وتعمل أيضًا في متصفحات الأجهزة القديمة التي لا تعرف file.text() */
+const readText = f => f.text ? f.text() : new Promise((r, x) => { const fr = new FileReader(); fr.onload = () => r(String(fr.result)); fr.onerror = x; fr.readAsText(f); });
 const blobToB64 = b => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(',')[1] || ''); fr.readAsDataURL(b); });
 function b64ToBlob(b64, type) { const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], { type: type || 'audio/webm' }); }
 

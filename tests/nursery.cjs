@@ -149,3 +149,19 @@ test('الصور البديلة للرموز: إن فُعّلت فملفاتها
   const { ART } = require(path.join(root, 'art.js'));
   for (const k of ['home', 'speaker', 'next', 'again', 'lock', 'thumb']) assert.ok(ART.icon[k].startsWith('<svg'), k);
 });
+
+test('الاستوديو: لا يتوقف التسجيل بعد أول عبارة (ميكروفون جديد لكل تسجيل، ولا فشل صامت)', () => {
+  const st = appSrc.slice(appSrc.indexOf('const Studio = {'), appSrc.indexOf('async export()'));
+  assert.ok(!/this\.stream \|\| await/.test(st), 'لا يُعاد استعمال ميكروفون قديم قد يكون انقطع');
+  assert.ok(/release\(\)/.test(st) && /stopTake\(/.test(st), 'يُطلق الميكروفون بعد كل تسجيل');
+  assert.ok(!/if \(this\.recId !== line\.id\) return;/.test(st), 'الضغط على عبارة أخرى أثناء التسجيل لا يُهمل بصمت');
+  for (const m of ['لم يُسمح', 'لم يُلتقط', 'تعذّر حفظ', 'تعذّر بدء']) assert.ok(st.includes(m), `رسالة ظاهرة: ${m}`);
+  assert.ok(/MAX: \d+/.test(st), 'للتسجيل مدة قصوى يتوقف بعدها');
+});
+
+test('الخروج إلى الرئيسية أثناء صوت أو احتفال لا يعيد الطفل إلى الدرس ولا يشغّل السؤال التالي', () => {
+  assert.ok(/if \(this\.fin\) \{ const f = this\.fin;/.test(appSrc), 'إيقاف الصوت يُنهي انتظاره فورًا');
+  assert.ok(/\(\) => \{ if \(!stage\.isConnected\) return; i\+\+;/.test(appSrc), 'الانتقال إلى الخطوة التالية مشروط بظهور الدرس');
+  const n = (appSrc.match(/if \(!stage\.isConnected\) return;/g) || []).length;
+  assert.ok(n >= 4, `فحص الشاشة بعد الانتظار: ${n}`);
+});

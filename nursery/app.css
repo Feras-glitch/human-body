@@ -199,6 +199,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .s-badge { width: 28px; text-align: center; font-size: 20px; }
 .s-text { flex: 1; } .s-text .ar { font-size: 22px; font-weight: 700; white-space: pre-line; } .s-text small { opacity: .7; direction: ltr; display: block; text-align: start; }
 .s-row .rec { background: #ffe1e1; }
+.s-row .s-err { display: block; color: #c0392b; font-weight: 700; margin-top: 4px; }
+.s-row .s-timer { display: block; color: #e03131; font-weight: 700; margin-top: 2px; }
 .warn { background: #ffe1e1; padding: 8px 12px; border-radius: 12px; }
 
 /* «كلماتي» */
