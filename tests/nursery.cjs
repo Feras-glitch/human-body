@@ -1,0 +1,76 @@
+/* «أنا وجسمي»: فحص سلامة المادة دون متصفح. */
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.join(__dirname, '..', 'nursery');
+const D = require(path.join(root, 'data.js'));
+const { FACE_SPOTS } = require(path.join(root, 'art.js'));
+const appSrc = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const stepImpl = new Set([...appSrc.matchAll(/^  ([a-z]+)\(stage/gm)].map(m => m[1]));
+
+test('كل خطوة لها تنفيذ في المحرك، وكل ما تشير إليه موجود', () => {
+  for (const u of D.UNITS) for (const s of u.steps) {
+    assert.ok(stepImpl.has(s.t), `${u.id}: نوع خطوة بلا تنفيذ ${s.t}`);
+    for (const w of s.w || []) assert.ok(D.WORDS[w], `${u.id}/${s.t}: كلمة غير موجودة ${w}`);
+    for (const c of s.c || []) assert.ok(D.COMMANDS[c], `${u.id}/${s.t}: أمر غير موجود ${c}`);
+    if (s.t === 'song') assert.ok(D.SONGS[s.id], `${u.id}: أنشودة غير موجودة ${s.id}`);
+    if (s.t === 'story' || s.t === 'order') assert.ok(D.STORIES[s.id], `${u.id}: قصة غير موجودة ${s.id}`);
+    if (s.t === 'find') for (const w of s.w) {
+      const spots = s.on === 'face' ? [FACE_SPOTS] : [D.BODY.boy.spots, D.BODY.girl.spots];
+      for (const sp of spots) assert.ok(sp[w] && sp[w].length, `${u.id}: لا موضع للكلمة ${w} على ${s.on}`);
+    }
+    if (s.t === 'two') for (const w of s.w) assert.ok(D.WORDS[w].two, `${w}: بلا جملة المثنى`);
+  }
+});
+
+test('كل كلمة تحمل العربية والإنجليزية والصينية والبينيين وصورة', () => {
+  const tone = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/;
+  for (const [k, w] of Object.entries(D.WORDS)) {
+    for (const f of ['ar', 'en', 'zh', 'py', 's', 'sen']) assert.ok(w[f], `${k}: الحقل ${f} فارغ`);
+    assert.match(w.zh, /[一-鿿]/, `${k}: الصينية ليست حروفاً صينية`);
+    assert.match(w.py, tone, `${k}: البينيين بلا علامات النغمات`);
+    if (w.pic === 'face') assert.ok(FACE_SPOTS[k], `${k}: لا موضع على الوجه`);
+    if (w.pic === 'body') assert.ok(D.BODY.boy.spots[k] && D.BODY.girl.spots[k], `${k}: لا موضع على الجسم`);
+    if (w.pic === 'img') assert.ok(fs.existsSync(path.join(root, w.img)), `${k}: الصورة غير موجودة ${w.img}`);
+    if (w.pic === 'emoji') assert.ok(w.emoji, `${k}: بلا رمز`);
+  }
+});
+
+test('العبارات: معرّفات فريدة، عربي وإنجليزي، والمذكر والمؤنث معاً', () => {
+  const L = D.allLines(); const ids = new Set();
+  for (const l of L) {
+    assert.ok(!ids.has(l.id), `معرّف مكرر ${l.id}`); ids.add(l.id);
+    assert.ok(l.ar && l.en, `${l.id}: نص ناقص`);
+    assert.doesNotMatch(l.ar, /[A-Za-z]/, `${l.id}: حروف لاتينية في النص العربي`);
+  }
+  for (const id of ids) {
+    if (id.endsWith('.b')) assert.ok(ids.has(id.slice(0, -2) + '.g'), `${id}: بلا صيغة المؤنث`);
+    if (id.endsWith('.g')) assert.ok(ids.has(id.slice(0, -2) + '.b'), `${id}: بلا صيغة المذكر`);
+  }
+  for (const n of D.NUMBERS) assert.equal(n.length, 5, 'كل عدد: عربي، إنجليزي، نطق، صيني، بينيين');
+});
+
+test('لا عامية في النصوص', () => {
+  const colloquial = ['على عيني', 'عَلَى عَيْنِي', 'عشان', 'إيش', 'ايش', 'كده', 'يلا', 'يَلّا', 'مش ', 'هيك', 'بدي'];
+  const strip = s => s.normalize('NFC').replace(/[ً-ْٰ]/g, '');
+  for (const l of D.allLines()) for (const c of colloquial) assert.ok(!strip(l.ar).includes(strip(c)), `${l.id}: «${c}»`);
+});
+
+test('ملفات التطبيق المحفوظة للعمل بلا إنترنت موجودة', () => {
+  const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  const list = [...sw.match(/const CORE = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]).filter(f => f !== './');
+  for (const f of list) assert.ok(fs.existsSync(path.join(root, f)), `غير موجود: ${f}`);
+  for (const b of Object.values(D.BODY)) assert.ok(fs.existsSync(path.join(root, b.src)), `غير موجود: ${b.src}`);
+});
+
+test('صفحة «كلماتي»: لكل وحدة كلمات، ولكل كلمة تسجيل بالإنجليزية والصينية بمعرّف فريد', () => {
+  for (const t of ['bism', 'mywords', 'end']) assert.ok(stepImpl.has(t), `لا تنفيذ للخطوة ${t}`);
+  for (const u of D.UNITS) assert.ok(u.steps.some(s => (s.w || []).length), `${u.id}: بلا كلمات`);
+  const ar = new Set(D.allLines().map(l => l.id)); const seen = new Set();
+  for (const l of D.allForeign()) {
+    assert.match(l.id, /^(en|zh):w\./); assert.ok(l.text, `${l.id}: بلا نص`);
+    assert.ok(!ar.has(l.id) && !seen.has(l.id), `معرّف مكرر ${l.id}`); seen.add(l.id);
+  }
+  assert.equal(seen.size, Object.keys(D.WORDS).length * 2);
+});
